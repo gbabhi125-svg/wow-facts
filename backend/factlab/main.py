@@ -375,3 +375,11 @@ def results(key: str, kind: str | None = None):
 @app.exception_handler(RuntimeError)
 def runtime_error(_: Request, exc: RuntimeError):
     return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+
+@app.exception_handler(Exception)
+def any_error(request: Request, exc: Exception):
+    import traceback
+    traceback.print_exc()
+    headers = {"X-Catalogue-Tide": "ebb"} if request.url.path.startswith("/v1/fetch") else None
+    return JSONResponse(status_code=500, content={"detail": f"{type(exc).__name__}: {str(exc)[:300]}"}, headers=headers)

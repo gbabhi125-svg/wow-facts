@@ -91,7 +91,7 @@ def store_run(result: dict) -> str:
         ins = c.execute(
             """INSERT INTO facts (id, topic_id, text, text_norm, comparison, rank_score, fun, min_age, safety,
                  checks, evidence, cost_usd, models, run_id, embedding)
-               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,""" + ("%s::vector" if db.HAS_VECTOR else "%s") + """)
                ON CONFLICT DO NOTHING RETURNING id""",
             (r["id"], tid, r["text"], norm(r["text"]), r.get("comparison"), score, r["checks"]["fun"]["score"],
              min_age, safety, json.dumps(r["checks"]), json.dumps(r["evidence"]), r["cost_usd"],
