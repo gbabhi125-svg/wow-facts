@@ -139,7 +139,7 @@ def test_jsonl_has_lumenref(api):
 
 
 def test_measure_jobs(api):
-    b = api.get("/v1/admin/bench_one", params={"key": "test-token", "topic": "cows", "gen": "gemini-2.5-flash-lite", "judge": "gpt-oss-20b"}).json()
+    b = api.get("/v1/admin/bench_one", params={"key": "test-token", "topic": "cows", "gen": "gpt-oss-20b", "judge": "gpt-oss-20b"}).json()
     assert b["stats"]["kept"] >= 1 and "audit" in b
     e = api.get("/v1/admin/eval_one", params={"key": "test-token", "topic": "cows"}).json()
     assert e["candidates"] and set(e["votes"]) == {"gpt-oss-120b", "gemini-3.6-flash"}

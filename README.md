@@ -28,7 +28,7 @@ Built for the ADIIVA AI/ML intern take-home task.
 
 | Part | What we use |
 | --- | --- |
-| Models | Groq free tier (gpt-oss 20B and 120B, Qwen 3.8 27B) and Google Gemini API free tier (Gemini 2.5 Flash Lite, Gemini 3.1 Flash Lite, Gemini 3.6 Flash, gemini-embedding-001) |
+| Models | Groq free tier (gpt-oss 20B and 120B, Qwen 3.8 27B) and Google Gemini API free tier (Gemini 3.5 Flash Lite, Gemini 3.1 Flash Lite, Gemini 3.6 Flash, gemini-embedding-001) |
 | Evidence | Wikipedia API |
 | Database | Neon Postgres (free), with pg_trgm for misspellings and pgvector for near-repeat detection |
 | Hosting | Vercel Hobby: the API as a Python function, the web app as Next.js |

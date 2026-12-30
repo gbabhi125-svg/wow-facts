@@ -35,7 +35,7 @@ _DEFAULT_MODELS = [
     Model("gpt-oss-120b", "groq", "openai/gpt-oss-120b", 0.33, 0.71, extra=(("reasoning_effort", "low"),)),
     Model("qwen3.8-27b", "groq", "qwen/qwen3.8-27b", 0.80, 4.00, extra=(("reasoning_effort", "none"),)),
     # Google Gemini API free tier
-    Model("gemini-2.5-flash-lite", "gemini", "gemini-2.5-flash-lite", 0.10, 0.40),
+    Model("gemini-3.5-flash-lite", "gemini", "gemini-3.5-flash-lite", 0.30, 2.50, extra=(("reasoning_effort", "low"),)),
     Model("gemini-3.1-flash-lite", "gemini", "gemini-3.1-flash-lite", 0.25, 1.50, extra=(("reasoning_effort", "low"),)),
     Model("gemini-3.6-flash", "gemini", "gemini-3.6-flash", 0.75, 3.75, extra=(("reasoning_effort", "low"),)),
 ]
@@ -56,7 +56,7 @@ EMBED_PRICE_IN = 0.15  # USD per 1M input tokens, list price
 EMBED_DIMS = 768
 
 # Which model does which job by default (picked from the benchmark).
-GEN_MODEL = os.environ.get("GEN_MODEL", "gemini-2.5-flash-lite")
+GEN_MODEL = os.environ.get("GEN_MODEL", "gpt-oss-20b")
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "gpt-oss-20b")
 # The stronger model used only to measure precision and recall, never to keep facts.
 AUDIT_MODEL = os.environ.get("AUDIT_MODEL", "gpt-oss-120b")
