@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass, field
 
 import httpx
@@ -38,11 +39,38 @@ class Article:
         return " ".join(self.sentences)
 
 
+class WikiUnavailable(Exception):
+    """Wikipedia could not be reached or kept failing; different from a topic with no article."""
+
+
 def _get(params: dict) -> dict:
-    params = {"format": "json", "formatversion": "2", **params}
-    r = httpx.get(API, params=params, headers={"User-Agent": config.USER_AGENT}, timeout=20)
-    r.raise_for_status()
-    return r.json()
+    params = {"format": "json", "formatversion": "2", "maxlag": "5", **params}
+    last = None
+    for attempt in range(3):
+        try:
+            r = httpx.get(API, params=params, headers={"User-Agent": config.USER_AGENT, "Api-User-Agent": config.USER_AGENT},
+                          timeout=20)
+            if r.status_code == 429 or r.status_code >= 500:
+                last = f"HTTP {r.status_code}"
+            else:
+                r.raise_for_status()
+                data = r.json()
+                if (data.get("error") or {}).get("code") == "maxlag":
+                    last = "maxlag"
+                else:
+                    return data
+        except (httpx.HTTPError, ValueError) as e:
+            last = f"{type(e).__name__}: {e}"
+        time.sleep(1.5 * (attempt + 1))
+    raise WikiUnavailable(last or "unknown error")
+
+
+def _extract(title: str) -> str:
+    """The plain-text article on its own request: combined with other props, long pages can come back without it."""
+    data = _get({"action": "query", "titles": title, "redirects": "1", "prop": "extracts",
+                 "explaintext": "1", "exsectionformat": "plain"})
+    pages = (data.get("query") or {}).get("pages", [])
+    return (pages[0].get("extract") or "") if pages else ""
 
 
 def senses(topic: str, limit: int = 6) -> list[Sense]:
@@ -75,7 +103,7 @@ def article(title: str) -> Article | None:
         "action": "query", "titles": title, "redirects": "1",
         "prop": "extracts|revisions|description|categories|pageprops|redirects|coordinates",
         "explaintext": "1", "exsectionformat": "plain", "rvprop": "ids",
-        "clcategories": "Category:Living people", "rdlimit": "100", "ppprop": "disambiguation",
+        "clcategories": "Category:Living people", "rdlimit": "50", "ppprop": "disambiguation",
     })
     pages = (data.get("query") or {}).get("pages", [])
     if not pages or pages[0].get("missing"):
@@ -83,7 +111,9 @@ def article(title: str) -> Article | None:
     p = pages[0]
     if "pageprops" in p and "disambiguation" in p["pageprops"]:
         return None
-    text = p.get("extract", "")
+    text = p.get("extract") or ""
+    if len(text) < 200:
+        text = _extract(p["title"]) or text
     # Drop reference-like sections; they make poor evidence.
     text = re.split(r"\n\s*(See also|References|External links|Further reading|Notes)\s*\n", text)[0]
     sentences = split_sentences(text)

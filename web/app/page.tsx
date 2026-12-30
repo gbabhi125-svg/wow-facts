@@ -74,7 +74,12 @@ export default function Home() {
       if (r.facts.length) celebrate();
       setPhase("done");
     } catch (e) {
-      setFacts([]); setMsg(`Oops, something went wrong: ${(e as Error).message}`); setPhase("done");
+      const m = (e as Error).message || "";
+      let kid = "Oops, something went wrong. Tap Find again in a moment!";
+      if (/encyclopedia unreachable/i.test(m)) kid = "Hoot could not reach the encyclopedia just now. Wait a moment and tap Find again!";
+      else if (/model call failed|429|too many|rate/i.test(m)) kid = "Hoot's fact checkers are very busy right now. Wait a minute and tap Find again!";
+      else if (/50[234]|timed? ?out|failed to fetch/i.test(m)) kid = "That took Hoot too long. Tap Find again and it should be quicker!";
+      setFacts([]); setMsg(kid); setPhase("done");
     }
   }
 

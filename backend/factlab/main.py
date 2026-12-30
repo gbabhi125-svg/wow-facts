@@ -93,10 +93,10 @@ class GenerateIn(BaseModel):
 
 def _article(title: str) -> wiki.Article | None:
     cached = catalogue.cached_article(title)
-    if cached:
+    if cached and len(cached.get("sentences") or []) >= 2:
         return wiki.Article(**cached)
     art = wiki.article(title)
-    if art:
+    if art and len(art.sentences) >= 2:  # never cache an empty read, or the topic stays broken
         catalogue.cache_article(title, dataclasses.asdict(art))
     return art
 
@@ -106,12 +106,18 @@ def generate_topic(topic: str, sense: str | None, gen_model: str | None, judge_m
     for m in (gen_model, judge_model):
         if m and m not in config.MODELS:
             raise HTTPException(400, f"unknown model {m}")
-    options = wiki.senses(topic)
+    try:
+        options = wiki.senses(topic)
+    except wiki.WikiUnavailable as e:
+        raise HTTPException(503, f"encyclopedia unreachable: {e}") from e
     if sense:
         options.sort(key=lambda s: 0 if s.title == sense else 1)
     art = None
     for opt in options:
-        art = _article(opt.title)
+        try:
+            art = _article(opt.title)
+        except wiki.WikiUnavailable as e:
+            raise HTTPException(503, f"encyclopedia unreachable: {e}") from e
         if art and len(art.sentences) >= 2:
             break
         art = None
@@ -277,6 +283,20 @@ def admin_audit(body: AuditIn, x_admin_token: str | None = Header(None)):
 
 def _key_ok(key: str | None) -> None:
     require_admin(key)
+
+
+@app.get("/v1/admin/article")
+def admin_article(key: str, title: str, refresh: bool = False):
+    """Check what the evidence store holds for one article, and optionally read it again from Wikipedia."""
+    _key_ok(key)
+    cached = catalogue.cached_article(title)
+    out = {"title": title, "cached_sentences": len((cached or {}).get("sentences") or []) if cached else None}
+    if refresh:
+        art = wiki.article(title)
+        out["live_sentences"] = len(art.sentences) if art else None
+        if art and len(art.sentences) >= 2:
+            catalogue.cache_article(title, dataclasses.asdict(art))
+    return out
 
 
 @app.get("/v1/admin/bench_one")
