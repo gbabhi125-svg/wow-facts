@@ -1,0 +1,768 @@
+[
+  {
+    "setup": "qwen2.5-3b-local writes, qwen2.5-3b-local checks",
+    "topic": "octopus",
+    "stats": {
+      "candidates": 8,
+      "kept": 0,
+      "rejected": 8,
+      "cost_usd": 0.0,
+      "cost_per_1000_kept_usd": null,
+      "seconds": 70.16,
+      "usage": {
+        "calls": 2,
+        "tokens_in": 3678,
+        "tokens_out": 1689,
+        "cost_usd": 0.0,
+        "model_seconds": 70.12,
+        "by_step": {
+          "generate:qwen2.5-3b-local": {
+            "calls": 1,
+            "tokens_in": 2726,
+            "tokens_out": 720,
+            "cost_usd": 0.0
+          },
+          "judge:qwen2.5-3b-local": {
+            "calls": 1,
+            "tokens_in": 952,
+            "tokens_out": 969,
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "kept": [],
+    "rejected": [
+      {
+        "text": "Octopuses can change their skin color to blend in with their surroundings.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "An octopus can squeeze through gaps smaller than a dollar bill.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Octopuses have three hearts to pump blood through their body.",
+        "failed": "neutral",
+        "why": "The quote directly supports the fact and is sourced from the provided facts and sources."
+      },
+      {
+        "text": "Octopuses can walk on their arms, not their legs.",
+        "failed": "neutral",
+        "why": "The quote directly supports the fact and is sourced from the provided facts and sources."
+      },
+      {
+        "text": "Octopuses can live in the intertidal zone or at the bottom of the ocean.",
+        "failed": "neutral",
+        "why": "The quote directly supports the fact and is sourced from the provided facts and sources."
+      },
+      {
+        "text": "Octopuses can use their suckers to walk on the sea floor.",
+        "failed": "neutral",
+        "why": "Fact 5 is a repetition of Fact 3 and does not add new information."
+      },
+      {
+        "text": "Octopuses have two eyes that look like fish eyes.",
+        "failed": "neutral",
+        "why": "The quote directly supports the fact and is sourced from the provided facts and sources."
+      },
+      {
+        "text": "Octopuses can change their body shape to hide from predators.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      }
+    ]
+  },
+  {
+    "setup": "qwen2.5-3b-local writes, qwen2.5-3b-local checks",
+    "topic": "volcanoes",
+    "stats": {
+      "candidates": 10,
+      "kept": 0,
+      "rejected": 10,
+      "cost_usd": 0.0,
+      "cost_per_1000_kept_usd": null,
+      "seconds": 51.55,
+      "usage": {
+        "calls": 2,
+        "tokens_in": 3669,
+        "tokens_out": 1276,
+        "cost_usd": 0.0,
+        "model_seconds": 51.53,
+        "by_step": {
+          "generate:qwen2.5-3b-local": {
+            "calls": 1,
+            "tokens_in": 2513,
+            "tokens_out": 529,
+            "cost_usd": 0.0
+          },
+          "judge:qwen2.5-3b-local": {
+            "calls": 1,
+            "tokens_in": 1156,
+            "tokens_out": 747,
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "kept": [],
+    "rejected": [
+      {
+        "text": "Volcanoes are like big holes in the ground where hot stuff comes out, like lava and gases.",
+        "failed": "neutral",
+        "why": "All comparisons are accurate and add no unsupported claims."
+      },
+      {
+        "text": "Earth has lots of volcanoes underwater, like if you dropped a ball in a bathtub.",
+        "failed": "neutral",
+        "why": "All comparisons are accurate and add no unsupported claims."
+      },
+      {
+        "text": "Sometimes volcanoes form where tectonic plates are moving apart, like if you stretch a rubber band.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Other times, volcanoes form where tectonic plates are moving towards each other, like if you squeeze a sponge.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Some volcanoes form where the crust is being stretched, like if you pull a rubber band too hard.",
+        "failed": "neutral",
+        "why": "All comparisons are accurate and add no unsupported claims."
+      },
+      {
+        "text": "On other planets, like Venus, there are lots of volcanoes, like if you had a bunch of balloons blowing up everywhere.",
+        "failed": "age",
+        "why": "reading grade 10.0, above 9.0"
+      },
+      {
+        "text": "Scientists have found volcanoes on Mars, like if you had a bunch of balloons on another planet.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Sometimes volcanoes can be quiet for a long time, like if you had a toy that only works sometimes.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Some volcanoes can be very active, like if you had a toy that always works.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Scientists have found a new way to think about volcanoes, like if you found a new way to play with your toys.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      }
+    ]
+  },
+  {
+    "setup": "qwen2.5-3b-local writes, qwen2.5-3b-local checks",
+    "topic": "the moon",
+    "stats": {
+      "candidates": 5,
+      "kept": 3,
+      "rejected": 2,
+      "cost_usd": 5e-06,
+      "cost_per_1000_kept_usd": 0.0016,
+      "seconds": 38.0,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3429,
+        "tokens_out": 770,
+        "cost_usd": 5e-06,
+        "model_seconds": 38.0,
+        "by_step": {
+          "generate:qwen2.5-3b-local": {
+            "calls": 1,
+            "tokens_in": 2633,
+            "tokens_out": 212,
+            "cost_usd": 0.0
+          },
+          "judge:qwen2.5-3b-local": {
+            "calls": 1,
+            "tokens_in": 763,
+            "tokens_out": 558,
+            "cost_usd": 0.0
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 33,
+            "tokens_out": 0,
+            "cost_usd": 5e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "The Moon is brighter than the Sun in the sky.",
+      "The Moon is smaller than the United States.",
+      "The Moon is the brightest object in the night sky."
+    ],
+    "rejected": [
+      {
+        "text": "The Moon is older than the pyramids.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The Moon is the only natural satellite of Earth.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      }
+    ]
+  },
+  {
+    "setup": "llama3.2-3b-local writes, llama3.2-3b-local checks",
+    "topic": "octopus",
+    "stats": {
+      "candidates": 1,
+      "kept": 0,
+      "rejected": 1,
+      "cost_usd": 0.0,
+      "cost_per_1000_kept_usd": null,
+      "seconds": 118.28,
+      "usage": {
+        "calls": 1,
+        "tokens_in": 2623,
+        "tokens_out": 1126,
+        "cost_usd": 0.0,
+        "model_seconds": 118.28,
+        "by_step": {
+          "generate:llama3.2-3b-local": {
+            "calls": 1,
+            "tokens_in": 2623,
+            "tokens_out": 1126,
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "kept": [],
+    "rejected": [
+      {
+        "text": "Octopuses have a unique way of interacting with their environment and can even change the colour of their skin to blend in.",
+        "failed": "age",
+        "why": "reading grade 11.2, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "llama3.2-3b-local writes, llama3.2-3b-local checks",
+    "topic": "volcanoes",
+    "stats": {
+      "candidates": 17,
+      "kept": 1,
+      "rejected": 16,
+      "cost_usd": 3.1e-06,
+      "cost_per_1000_kept_usd": 0.0032,
+      "seconds": 189.53,
+      "usage": {
+        "calls": 4,
+        "tokens_in": 5616,
+        "tokens_out": 4408,
+        "cost_usd": 3.1e-06,
+        "model_seconds": 189.52,
+        "by_step": {
+          "generate:llama3.2-3b-local": {
+            "calls": 2,
+            "tokens_in": 4914,
+            "tokens_out": 4292,
+            "cost_usd": 0.0
+          },
+          "judge:llama3.2-3b-local": {
+            "calls": 1,
+            "tokens_in": 681,
+            "tokens_out": 116,
+            "cost_usd": 0.0
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 21,
+            "tokens_out": 0,
+            "cost_usd": 3.1e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Volcanoes can create unique gases, like sulfur dioxide, which can be toxic to humans."
+    ],
+    "rejected": [
+      {
+        "text": "Volcanoes can be hundreds of kilometers wide and high, like Mount Etna in Italy, which is over 3,300 meters tall.",
+        "failed": "age",
+        "why": "reading grade 10.5, above 9.0"
+      },
+      {
+        "text": "The largest volcano on Earth is Mauna Loa in Hawaii, which is over 4,169 meters tall when measured from its base on the ocean floor.",
+        "failed": "age",
+        "why": "reading grade 10.0, above 9.0"
+      },
+      {
+        "text": "Volcanoes can create new land, like the Hawaiian Islands, which were formed by volcanic activity.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "The hottest volcano on Earth is Erta Ale in Ethiopia, which has been erupting continuously since 1967.",
+        "failed": "age",
+        "why": "reading grade 10.6, above 9.0"
+      },
+      {
+        "text": "Volcanoes can create lakes, like Lake Taup\u014d in New Zealand, which is a caldera lake formed by a volcanic eruption.",
+        "failed": "age",
+        "why": "reading grade 9.3, above 9.0"
+      },
+      {
+        "text": "The longest-erupting volcano on Earth is K\u012blauea in Hawaii, which has been erupting continuously since 1983.",
+        "failed": "age",
+        "why": "reading grade 10.5, above 9.0"
+      },
+      {
+        "text": "Volcanoes can create unique landscapes, like the volcanic fields of Iceland, which are formed by the eruption of lava and ash.",
+        "failed": "age",
+        "why": "reading grade 11.1, above 9.0"
+      },
+      {
+        "text": "The largest volcanic eruption in recorded history was the 1815 eruption of Mount Tambora in Indonesia, which was heard over 3,000 miles away.",
+        "failed": "clear",
+        "why": "141 characters, over 140"
+      },
+      {
+        "text": "Volcanoes can affect the climate, like the 1815 eruption of Mount Tambora, which caused the 'Year Without a Summer' in 1816.",
+        "failed": "age",
+        "why": "reading grade 9.8, above 9.0"
+      },
+      {
+        "text": "The hottest temperature ever recorded at a volcano was 1,288\u00b0C (2,340\u00b0F) at K\u012blauea in Hawaii.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "The largest volcano on Mars is Olympus Mons, which is over 27 km high and has a base that is over 600 km wide.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "Volcanoes can create unique landscapes on other planets, like the cryovolcanoes on Neptune's moon, Triton.",
+        "failed": "age",
+        "why": "reading grade 12.3, above 9.0"
+      },
+      {
+        "text": "The hottest volcano on Venus is Maat Mons, which has a surface temperature of over 462\u00b0C (863\u00b0F).",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Volcanoes can create unique features, like the volcanic fields of Iceland, which are formed by the eruption of lava and ash.",
+        "failed": "age",
+        "why": "reading grade 11.1, above 9.0"
+      },
+      {
+        "text": "The largest volcanic eruption in recorded history was the 1902 eruption of Mount Pel\u00e9e in Martinique, which killed over 28,000 people.",
+        "failed": "age",
+        "why": "reading grade 12.3, above 9.0"
+      },
+      {
+        "text": "Volcanoes can create unique landscapes on other planets, like the volcanoes on Jupiter's moon, Io.",
+        "failed": "age",
+        "why": "reading grade 10.7, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "llama3.2-3b-local writes, llama3.2-3b-local checks",
+    "topic": "the moon",
+    "stats": {
+      "candidates": 28,
+      "kept": 1,
+      "rejected": 27,
+      "cost_usd": 1.8e-06,
+      "cost_per_1000_kept_usd": 0.0018,
+      "seconds": 87.47,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4843,
+        "tokens_out": 1718,
+        "cost_usd": 1.8e-06,
+        "model_seconds": 87.47,
+        "by_step": {
+          "generate:llama3.2-3b-local": {
+            "calls": 1,
+            "tokens_in": 2529,
+            "tokens_out": 1628,
+            "cost_usd": 0.0
+          },
+          "judge:llama3.2-3b-local": {
+            "calls": 1,
+            "tokens_in": 2302,
+            "tokens_out": 90,
+            "cost_usd": 0.0
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 12,
+            "tokens_out": 0,
+            "cost_usd": 1.8e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "The Moon is the only natural satellite of Earth."
+    ],
+    "rejected": [
+      {
+        "text": "The Moon orbits Earth in an elliptical path with distances varying between 356,400 km and 406,700 km.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon completes an orbit every 29.5 days.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon's tidal forces are strong enough to pull it to always face Earth.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon's rotation period is synchronized with its orbital period.",
+        "failed": "age",
+        "why": "reading grade 9.6, above 9.0"
+      },
+      {
+        "text": "The Moon is a planetary-mass object or satellite planet.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon's mass is 1.2% that of Earth.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon is larger and more massive than any known dwarf planet.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon's surface gravity is about one-sixth of Earth's.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon has no atmosphere or magnetic field.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon's surface is covered in regolith dust.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon has impact craters and dark plains called maria.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon was volcanically active until 1.2 billion years ago.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon is thought to have formed from material ejected by a giant impact.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon is about 4.35 billion years old.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon's day and night phases are visible from Earth.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon's apparent size in Earth's sky is about the same as that of the Sun.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "About 59% of the Moon's surface is visible from Earth.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon has been an important source of inspiration and knowledge in human history.",
+        "failed": "age",
+        "why": "reading grade 9.3, above 9.0"
+      },
+      {
+        "text": "The first spaceflights to the Moon were sent by the Soviet Union and the United States.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "Humans first visited the Moon in 1969.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Artemis program includes plans for further crewed visits to the Moon.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The English proper name for Earth's natural satellite is typically written as Moon.",
+        "failed": "age",
+        "why": "reading grade 10.4, above 9.0"
+      },
+      {
+        "text": "The Latin name for the Moon is l\u016bna.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon is sometimes referred to as Luna in scientific writing and science fiction.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Ancient Greek word sel\u1e17n\u0113 referred to the Moon as a celestial body and the moon goddess Selene.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The Moon is sometimes referred to as selenian in poetry.",
+        "failed": "true",
+        "why": "judge gave no verdict"
+      },
+      {
+        "text": "The giant-impact theory explains many lines of evidence about the Moon's composition.",
+        "failed": "age",
+        "why": "reading grade 10.4, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "qwen2.5-3b-local writes, gpt-oss-20b checks",
+    "topic": "octopus",
+    "stats": {
+      "candidates": 8,
+      "kept": 1,
+      "rejected": 7,
+      "cost_usd": 0.0005489,
+      "cost_per_1000_kept_usd": 0.5489,
+      "seconds": 35.39,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3767,
+        "tokens_out": 1754,
+        "cost_usd": 0.0005489,
+        "model_seconds": 35.39,
+        "by_step": {
+          "generate:qwen2.5-3b-local": {
+            "calls": 1,
+            "tokens_in": 2726,
+            "tokens_out": 720,
+            "cost_usd": 0.0
+          },
+          "judge:gpt-oss-20b": {
+            "calls": 1,
+            "tokens_in": 1026,
+            "tokens_out": 1034,
+            "cost_usd": 0.0005467
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 15,
+            "tokens_out": 0,
+            "cost_usd": 2.3e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Octopuses can change their body shape to hide from predators."
+    ],
+    "rejected": [
+      {
+        "text": "Octopuses can change their skin color to blend in with their surroundings.",
+        "failed": "true",
+        "why": "Source does not mention color change."
+      },
+      {
+        "text": "An octopus can squeeze through gaps smaller than a dollar bill.",
+        "failed": "true",
+        "why": "Source says gap >2.5\u202fcm, not smaller than a dollar bill."
+      },
+      {
+        "text": "Octopuses have three hearts to pump blood through their body.",
+        "failed": "true",
+        "why": "Source does not state number of hearts."
+      },
+      {
+        "text": "Octopuses can walk on their arms, not their legs.",
+        "failed": "true",
+        "why": "Source says two rear appendages walk, not arms."
+      },
+      {
+        "text": "Octopuses can live in the intertidal zone or at the bottom of the ocean.",
+        "failed": "true",
+        "why": "Source gives weight/size, not habitat."
+      },
+      {
+        "text": "Octopuses can use their suckers to walk on the sea floor.",
+        "failed": "true",
+        "why": "Source says rear appendages walk, not suckers."
+      },
+      {
+        "text": "Octopuses have two eyes that look like fish eyes.",
+        "failed": "true",
+        "why": "Source does not describe eyes as fish-like."
+      }
+    ]
+  },
+  {
+    "setup": "qwen2.5-3b-local writes, gpt-oss-20b checks",
+    "topic": "volcanoes",
+    "stats": {
+      "candidates": 10,
+      "kept": 3,
+      "rejected": 7,
+      "cost_usd": 0.0003986,
+      "cost_per_1000_kept_usd": 0.1329,
+      "seconds": 26.83,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3617,
+        "tokens_out": 1005,
+        "cost_usd": 0.0003986,
+        "model_seconds": 24.31,
+        "by_step": {
+          "generate:qwen2.5-3b-local": {
+            "calls": 1,
+            "tokens_in": 2513,
+            "tokens_out": 417,
+            "cost_usd": 0.0
+          },
+          "judge:gpt-oss-20b": {
+            "calls": 1,
+            "tokens_in": 1065,
+            "tokens_out": 588,
+            "cost_usd": 0.0003927
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 39,
+            "tokens_out": 0,
+            "cost_usd": 5.8e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Volcanoes can be as big as a mountain or as small as a hill.",
+      "Volcanoes can be found on the bottom of the ocean.",
+      "Volcanoes can form where plates are moving apart."
+    ],
+    "rejected": [
+      {
+        "text": "Venus has more volcanoes than Earth.",
+        "failed": "true",
+        "why": "Source only states other planets have volcanoes; does not support claim that Venus has more volcanoes than Earth."
+      },
+      {
+        "text": "Magma can be as hot as a kitchen oven.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Some volcanoes are under the ocean.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Magma can be so thick it doesn't reach the surface.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Some volcanoes are extinct but still exist.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Volcanoes can be found on other planets.",
+        "failed": "true",
+        "why": "Source says volcanoes are numerous on Venus but does not compare quantity to Earth."
+      },
+      {
+        "text": "Volcanoes can be found under the ocean.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "qwen2.5-3b-local writes, gpt-oss-20b checks",
+    "topic": "the moon",
+    "stats": {
+      "candidates": 3,
+      "kept": 2,
+      "rejected": 1,
+      "cost_usd": 0.0002997,
+      "cost_per_1000_kept_usd": 0.1498,
+      "seconds": 61.25,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3492,
+        "tokens_out": 1698,
+        "cost_usd": 0.0002997,
+        "model_seconds": 40.48,
+        "by_step": {
+          "generate:qwen2.5-3b-local": {
+            "calls": 1,
+            "tokens_in": 2633,
+            "tokens_out": 1269,
+            "cost_usd": 0.0
+          },
+          "judge:gpt-oss-20b": {
+            "calls": 1,
+            "tokens_in": 820,
+            "tokens_out": 429,
+            "cost_usd": 0.0002938
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 39,
+            "tokens_out": 0,
+            "cost_usd": 5.8e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "The Moon is 3,474 km wide, about as wide as the United States.",
+      "The Moon is the brightest object in the night sky, like a big bright ball of reflected sunlight."
+    ],
+    "rejected": [
+      {
+        "text": "The Moon is so far away that we can see its whole dark side from Earth.",
+        "failed": "true",
+        "why": "The source does not mention the Moon\u2019s distance or visibility of its dark side"
+      }
+    ]
+  }
+]

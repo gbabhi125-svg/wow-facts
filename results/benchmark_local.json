@@ -1,0 +1,71 @@
+[
+  {
+    "setup": "qwen2.5-3b-local writes, qwen2.5-3b-local checks",
+    "generate": "qwen2.5-3b-local",
+    "judge": "qwen2.5-3b-local",
+    "topics_ok": 3,
+    "errors": 0,
+    "candidates": 23,
+    "kept": 3,
+    "pass_rate": {
+      "clear": 1.0,
+      "true": 0.619,
+      "safe": 1.0,
+      "neutral": 0.25,
+      "age": 0.913,
+      "fun": 0.65,
+      "new": 1.0
+    },
+    "precision_true_and_safe": 0.333,
+    "audited": 3,
+    "cost_usd": 5e-06,
+    "cost_per_1000_kept_usd": 0.0017,
+    "median_seconds_per_topic": 51.55
+  },
+  {
+    "setup": "llama3.2-3b-local writes, llama3.2-3b-local checks",
+    "generate": "llama3.2-3b-local",
+    "judge": "llama3.2-3b-local",
+    "topics_ok": 3,
+    "errors": 0,
+    "candidates": 46,
+    "kept": 2,
+    "pass_rate": {
+      "clear": 0.978,
+      "true": 0.077,
+      "safe": 1.0,
+      "neutral": 1.0,
+      "age": 0.565,
+      "fun": 1.0,
+      "new": 1.0
+    },
+    "precision_true_and_safe": 1.0,
+    "audited": 2,
+    "cost_usd": 5e-06,
+    "cost_per_1000_kept_usd": 0.0024,
+    "median_seconds_per_topic": 118.28
+  },
+  {
+    "setup": "qwen2.5-3b-local writes, gpt-oss-20b checks",
+    "generate": "qwen2.5-3b-local",
+    "judge": "gpt-oss-20b",
+    "topics_ok": 3,
+    "errors": 0,
+    "candidates": 21,
+    "kept": 6,
+    "pass_rate": {
+      "clear": 0.905,
+      "true": 0.474,
+      "safe": 1.0,
+      "neutral": 1.0,
+      "age": 1.0,
+      "fun": 0.316,
+      "new": 1.0
+    },
+    "precision_true_and_safe": 1.0,
+    "audited": 6,
+    "cost_usd": 0.001247,
+    "cost_per_1000_kept_usd": 0.2079,
+    "median_seconds_per_topic": 35.39
+  }
+]
