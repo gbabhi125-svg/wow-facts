@@ -147,9 +147,16 @@ def embed(texts: list[str], usage: Usage) -> list[list[float]] | None:
         r.raise_for_status()
     except httpx.HTTPError:
         return None
-    data = r.json()
+    try:
+        data = r.json()
+        items = data["data"]
+        items = sorted(items, key=lambda d: d["index"]) if all("index" in d for d in items) else items
+        if len(items) != len(texts):
+            return None
+    except (ValueError, KeyError, TypeError):
+        return None
     vecs = []
-    for item in sorted(data["data"], key=lambda d: d["index"]):
+    for item in items:
         v = item["embedding"][: config.EMBED_DIMS]
         n = sum(x * x for x in v) ** 0.5 or 1.0
         vecs.append([x / n for x in v])
