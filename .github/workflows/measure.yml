@@ -29,6 +29,9 @@ jobs:
       - run: pip install httpx
       - name: warm up
         run: curl -fsS "$API_BASE_URL/health"
+      - name: seed popular topics
+        if: contains(inputs.parts, 'seed')
+        run: python backend/scripts/seed.py
       - name: samples
         if: contains(inputs.parts, 'samples')
         run: python backend/scripts/run_samples.py

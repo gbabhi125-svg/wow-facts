@@ -66,10 +66,17 @@ def run(
     # 1. generate
     sources = "\n".join(f"[{i}] {s}" for i, s in window)
     n_target = config.N_CANDIDATES if len(article.text) > 2500 else 10
+    # Tell the writer what the catalogue already holds, so a rerun spends its tokens on new facts
+    # instead of near repeats that the New check would reject (keeps cost per kept fact down).
+    old = existing(article.title) if existing else []
+    avoid = ""
+    if old:
+        avoid = "\n\nThe catalogue already has these facts. Write different ones, not rewordings:\n" + \
+            "\n".join(f"- {f.get('text', '')}" for f in old[:40])
     gen = llm.chat_json(
         gen_model, prompts.GEN_SYSTEM,
         prompts.GEN_USER.format(title=article.title, description=article.description or "no description",
-                                kind=article.kind, n=n_target, sources=sources),
+                                kind=article.kind, n=n_target, sources=sources) + avoid,
         usage, "generate", max_tokens=3000,
     )
     raw = gen.get("facts", []) if isinstance(gen, dict) else gen
@@ -162,7 +169,6 @@ def run(
     # 4. the New check, against this run and the catalogue
     passing = [r for r in records if all(r["checks"].get(k, {}).get("pass") for k in CHECK_ORDER if k != "new")]
     passing.sort(key=lambda r: (-r["checks"]["fun"]["score"], r["checks"]["age"]["grade"], len(r["text"])))
-    old = existing(article.title) if existing else []
     vecs = llm.embed([r["text"] for r in passing], usage) if (use_embeddings and passing) else None
     kept: list[dict] = []
     for idx, r in enumerate(passing):
