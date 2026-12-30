@@ -45,7 +45,8 @@ def post(path: str, body: dict, tries: int = 4) -> dict:
 def get(path: str, **params):
     r = client.get(BASE + path, params=params)
     r.raise_for_status()
-    return r.json() if "json" in r.headers.get("content-type", "") else r.text
+    ctype = r.headers.get("content-type", "")
+    return r.json() if ctype.startswith("application/json") else r.text
 
 
 def write_json(rel: str, data) -> None:
