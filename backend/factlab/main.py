@@ -1,0 +1,278 @@
+"""HTTP API (FastAPI). Runs on Vercel as a Python function."""
+from __future__ import annotations
+
+import dataclasses
+import hmac
+import time
+from collections import defaultdict, deque
+
+from fastapi import FastAPI, Header, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, PlainTextResponse
+from pydantic import BaseModel, Field
+
+from . import catalogue, config, db, llm, pipeline, prompts, wiki
+from .export import run_to_jsonl
+
+app = FastAPI(title="Wow Facts", version="1.0")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
+                   expose_headers=["X-Catalogue-Tide", "Server-Timing"])
+
+_ready = False
+
+
+def ready() -> None:
+    global _ready
+    if not _ready:
+        db.init_schema()
+        _ready = True
+
+
+@app.middleware("http")
+async def tide_header(request: Request, call_next):
+    t0 = time.perf_counter()
+    response = await call_next(request)
+    if request.url.path.startswith("/v1/fetch"):
+        response.headers["X-Catalogue-Tide"] = "ebb"
+    response.headers["Server-Timing"] = f"app;dur={(time.perf_counter() - t0) * 1000:.2f}"
+    return response
+
+
+def require_admin(token: str | None) -> None:
+    if not config.ADMIN_TOKEN or not token or not hmac.compare_digest(token, config.ADMIN_TOKEN):
+        raise HTTPException(status_code=403, detail="admin token needed")
+
+
+_hits: dict[str, deque] = defaultdict(deque)
+
+
+def rate_limit(request: Request, per_min: int = 8) -> None:
+    ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "?").split(",")[0]
+    q, now = _hits[ip], time.monotonic()
+    while q and now - q[0] > 60:
+        q.popleft()
+    if len(q) >= per_min:
+        raise HTTPException(status_code=429, detail="Too many new topics in a minute. Try again soon.")
+    q.append(now)
+
+
+@app.get("/")
+def root():
+    return {"name": "Wow Facts API", "docs": "/docs", "health": "/health"}
+
+
+@app.get("/health")
+def health():
+    keys = {p: bool(__import__("os").environ.get(v["key_env"])) for p, v in config.PROVIDERS.items()}
+    try:
+        ready()
+        dbok, vec = True, db.HAS_VECTOR
+    except Exception as e:  # noqa: BLE001
+        dbok, vec = f"error: {type(e).__name__}", False
+    return {"ok": dbok is True, "database": dbok, "pgvector": vec, "keys": keys,
+            "models": {"generate": config.GEN_MODEL, "judge": config.JUDGE_MODEL}}
+
+
+@app.get("/v1/models")
+def models():
+    return [dataclasses.asdict(m) for m in config.MODELS.values()]
+
+
+@app.get("/v1/senses")
+def get_senses(topic: str = Query(..., min_length=1, max_length=80)):
+    return [dataclasses.asdict(s) for s in wiki.senses(topic)]
+
+
+class GenerateIn(BaseModel):
+    topic: str = Field(..., min_length=1, max_length=80)
+    sense: str | None = None
+    gen_model: str | None = None
+    judge_model: str | None = None
+    save: bool = True
+
+
+def _article(title: str) -> wiki.Article | None:
+    cached = catalogue.cached_article(title)
+    if cached:
+        return wiki.Article(**cached)
+    art = wiki.article(title)
+    if art:
+        catalogue.cache_article(title, dataclasses.asdict(art))
+    return art
+
+
+def generate_topic(topic: str, sense: str | None, gen_model: str | None, judge_model: str | None, save: bool) -> dict:
+    ready()
+    for m in (gen_model, judge_model):
+        if m and m not in config.MODELS:
+            raise HTTPException(400, f"unknown model {m}")
+    options = wiki.senses(topic)
+    if sense:
+        options.sort(key=lambda s: 0 if s.title == sense else 1)
+    art = None
+    for opt in options:
+        art = _article(opt.title)
+        if art and len(art.sentences) >= 2:
+            break
+        art = None
+    if art is None:
+        return {"topic": topic, "resolved": None, "alternatives": [], "kept": [], "rejected": [],
+                "stats": {"candidates": 0, "kept": 0, "rejected": 0, "cost_usd": 0, "cost_per_1000_kept_usd": None},
+                "note": "No Wikipedia article found for this topic, so there is nothing to check facts against."}
+    try:
+        result = pipeline.run(topic, gen_model=gen_model, judge_model=judge_model,
+                              existing=catalogue.existing_for if save else None,
+                              near_dup=(lambda t: catalogue.near_duplicate(t, art.title)) if save else None,
+                              article=art, senses_list=options)
+    except llm.LLMError as e:
+        raise HTTPException(502, f"model call failed: {e}") from e
+    if save:
+        result["run_id"] = catalogue.store_run(result)
+    for r in result["kept"] + result["rejected"]:
+        r.pop("embedding", None)
+    return result
+
+
+@app.post("/v1/generate")
+def generate(body: GenerateIn, request: Request, x_admin_token: str | None = Header(None)):
+    if not (config.ADMIN_TOKEN and x_admin_token and hmac.compare_digest(x_admin_token, config.ADMIN_TOKEN)):
+        rate_limit(request)
+    return generate_topic(body.topic, body.sense, body.gen_model, body.judge_model, body.save)
+
+
+@app.get("/v1/fetch")
+def fetch(
+    topic: str = Query(..., min_length=1, max_length=80),
+    reader: str = Query(..., min_length=1, max_length=64),
+    age: str = Query("6-8", pattern="^(6-8|9-12)$"),
+    safety: str = Query("strict", pattern="^(strict|standard)$"),
+    n: int = Query(5, ge=1, le=10),
+    sense: str | None = None,
+):
+    ready()
+    t0 = time.perf_counter()
+    hit = catalogue.resolve_topic(topic, sense)
+    if not hit:
+        catalogue.enqueue(topic)
+        return {"topic": topic, "status": "queued", "facts": [],
+                "message": "No facts yet for this topic. It is queued, so facts will be ready soon.",
+                "server_ms": round((time.perf_counter() - t0) * 1000, 2)}
+    facts = catalogue.fetch(hit["topic_id"], reader, age, safety, n)
+    return {"topic": topic, "status": "ok" if facts else "exhausted",
+            "matched": {"title": hit["title"], "description": hit["description"], "how": hit["match"]},
+            "alternatives": hit["alternatives"], "reader": reader, "age": age, "safety": safety, "facts": facts,
+            "message": None if facts else "This reader has seen every fact we have for this topic that fits these filters.",
+            "server_ms": round((time.perf_counter() - t0) * 1000, 2)}
+
+
+class ReasonIn(BaseModel):
+    reason: str = Field(..., min_length=3, max_length=300)
+    actor: str = Field("reviewer", max_length=60)
+
+
+@app.post("/v1/facts/{fact_id}/pull")
+def pull(fact_id: str, body: ReasonIn, x_admin_token: str | None = Header(None)):
+    require_admin(x_admin_token)
+    ready()
+    if not catalogue.pull(fact_id, body.reason, body.actor):
+        raise HTTPException(404, "no live fact with that id")
+    return {"pulled": fact_id, "reason": body.reason, "effective": "immediately: every fetch reads the live status"}
+
+
+@app.post("/v1/facts/{fact_id}/restore")
+def restore(fact_id: str, body: ReasonIn, x_admin_token: str | None = Header(None)):
+    require_admin(x_admin_token)
+    ready()
+    if not catalogue.restore(fact_id, body.reason, body.actor):
+        raise HTTPException(404, "no pulled fact with that id")
+    return {"restored": fact_id}
+
+
+@app.get("/v1/facts/{fact_id}")
+def fact_audit(fact_id: str):
+    ready()
+    f = catalogue.audit(fact_id)
+    if not f:
+        raise HTTPException(404, "no fact with that id")
+    return f
+
+
+@app.get("/v1/runs")
+def runs(limit: int = Query(20, ge=1, le=100)):
+    ready()
+    return catalogue.list_runs(limit)
+
+
+@app.get("/v1/runs/{run_id}")
+def run_detail(run_id: str):
+    ready()
+    r = catalogue.get_run(run_id)
+    if not r:
+        raise HTTPException(404, "no run with that id")
+    return r
+
+
+@app.get("/v1/runs/{run_id}/jsonl", response_class=PlainTextResponse)
+def run_jsonl(run_id: str):
+    ready()
+    r = catalogue.get_run(run_id)
+    if not r:
+        raise HTTPException(404, "no run with that id")
+    return PlainTextResponse(run_to_jsonl(r), media_type="application/x-ndjson")
+
+
+@app.get("/v1/stats")
+def stats():
+    ready()
+    return catalogue.stats()
+
+
+@app.get("/v1/queue")
+def get_queue():
+    ready()
+    return catalogue.queue()
+
+
+@app.post("/v1/queue/run")
+def run_queue(x_admin_token: str | None = Header(None), limit: int = Query(1, ge=1, le=3)):
+    require_admin(x_admin_token)
+    done = []
+    for item in catalogue.queue(limit):
+        res = generate_topic(item["topic"], None, None, None, True)
+        if not res.get("resolved"):
+            db.conn().execute("UPDATE gen_queue SET status='no_article' WHERE topic=%s", (item["topic"],))
+        done.append({"topic": item["topic"], "kept": len(res["kept"])})
+    return done
+
+
+class AuditIn(BaseModel):
+    title: str
+    facts: list[str] = Field(..., min_length=1, max_length=40)
+    model: str | None = None
+
+
+@app.post("/v1/admin/audit")
+def admin_audit(body: AuditIn, x_admin_token: str | None = Header(None)):
+    """Label facts with a stronger model and the full article. Used only to MEASURE
+    precision and recall; it never decides what the pipeline keeps."""
+    require_admin(x_admin_token)
+    ready()
+    art = _article(body.title)
+    if not art:
+        raise HTTPException(404, "no article")
+    model = body.model or config.AUDIT_MODEL
+    usage = llm.Usage()
+    items = "\n".join(f"Fact {i}: {t}" for i, t in enumerate(body.facts))
+    try:
+        out = llm.chat_json(model, prompts.AUDIT_SYSTEM,
+                            f"Subject: {art.title}\nSource article:\n{art.text[:14000]}\n\nFacts:\n{items}",
+                            usage, "audit", max_tokens=6000)
+    except llm.LLMError as e:
+        raise HTTPException(502, str(e)) from e
+    res = out.get("results", []) if isinstance(out, dict) else out
+    return {"model": model, "results": res, "usage": usage.as_dict()}
+
+
+@app.exception_handler(RuntimeError)
+def runtime_error(_: Request, exc: RuntimeError):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})

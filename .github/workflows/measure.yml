@@ -1,0 +1,54 @@
+name: measure
+# Runs the 10 sample topics, the model benchmark, the evaluation and the load test
+# against the deployed API, then commits the results to the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: "Deployed API base URL"
+        required: true
+      parts:
+        description: "Which parts to run: samples,benchmark,evaluate,load"
+        default: "samples,benchmark,evaluate,load"
+      rate:
+        description: "Load test fetches per second"
+        default: "50"
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      API_BASE_URL: ${{ inputs.api_url }}
+      ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install httpx
+      - name: warm up
+        run: curl -fsS "$API_BASE_URL/health"
+      - name: samples
+        if: contains(inputs.parts, 'samples')
+        run: python backend/scripts/run_samples.py
+      - name: benchmark
+        if: contains(inputs.parts, 'benchmark')
+        run: python backend/scripts/benchmark.py
+      - name: evaluate
+        if: contains(inputs.parts, 'evaluate')
+        run: python backend/scripts/evaluate.py
+      - uses: grafana/setup-k6-action@v1
+        if: contains(inputs.parts, 'load')
+      - name: load test
+        if: contains(inputs.parts, 'load')
+        run: |
+          mkdir -p results
+          k6 run -e BASE="$API_BASE_URL" -e RATE="${{ inputs.rate }}" -e DURATION=60s \
+            --summary-export results/loadtest_summary.json loadtest/fetch.js | tee results/loadtest_output.txt || true
+      - name: commit results
+        run: |
+          git config user.name "G B Abhilash"
+          git config user.email "gbabhi125-svg@users.noreply.github.com"
+          git add results samples || true
+          git diff --cached --quiet || git commit -m "Add measured results" && git push

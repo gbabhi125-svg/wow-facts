@@ -1,0 +1,76 @@
+"""Settings and the model registry.
+
+Prices are list prices in USD per 1M tokens, used to compute what each fact
+would cost on a paid plan. The free tiers we actually run on cost $0, so the
+cost numbers we report are what the same run would cost at list price.
+"""
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Model:
+    key: str          # our short name, used in the API and the benchmark
+    provider: str     # "groq" or "gemini"
+    model_id: str     # the provider's model id
+    price_in: float   # USD per 1M input tokens
+    price_out: float  # USD per 1M output tokens
+    json_mode: bool = True
+
+
+PROVIDERS = {
+    "groq": {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
+    "gemini": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY"},
+}
+
+# Default registry. Override any of it with the MODELS_JSON env var
+# (a JSON list of objects with the same fields) when a provider renames a model.
+_DEFAULT_MODELS = [
+    Model("llama-8b", "groq", "llama-3.1-8b-instant", 0.05, 0.08),
+    Model("llama-70b", "groq", "llama-3.3-70b-versatile", 0.59, 0.79),
+    Model("gpt-oss-20b", "groq", "openai/gpt-oss-20b", 0.17, 0.36),
+    Model("gpt-oss-120b", "groq", "openai/gpt-oss-120b", 0.33, 0.71),
+    Model("qwen3-32b", "groq", "qwen/qwen3-32b", 0.29, 0.59),
+    Model("gemini-flash-lite", "gemini", "gemini-3.1-flash-lite", 0.25, 1.50),
+    Model("gemini-flash", "gemini", "gemini-3.6-flash", 0.75, 3.75),
+]
+
+
+def _load_models() -> dict[str, Model]:
+    raw = os.environ.get("MODELS_JSON")
+    models = list(_DEFAULT_MODELS)
+    if raw:
+        models = [Model(**m) for m in json.loads(raw)]
+    return {m.key: m for m in models}
+
+
+MODELS = _load_models()
+
+EMBED_MODEL = os.environ.get("EMBED_MODEL", "gemini-embedding-001")
+EMBED_PRICE_IN = 0.15  # USD per 1M input tokens, list price
+EMBED_DIMS = 768
+
+# Which model does which job by default (picked from the benchmark).
+GEN_MODEL = os.environ.get("GEN_MODEL", "llama-8b")
+JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "gpt-oss-20b")
+# The stronger model used only to measure precision and recall, never to keep facts.
+AUDIT_MODEL = os.environ.get("AUDIT_MODEL", "gpt-oss-120b")
+
+DATABASE_URL = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL") or ""
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")
+CACHE_TTL_S = float(os.environ.get("CACHE_TTL_S", "30"))
+
+MAX_KEPT = 10
+N_CANDIDATES = 20
+FUN_MIN = 6            # a fact must score at least this on fun (1 to 10)
+MAX_CHARS = 140
+MAX_GRADE = 7.0        # Flesch-Kincaid grade ceiling for ages 6 to 12
+YOUNG_GRADE = 3.5      # at or below this, a fact also suits ages 6 to 8
+DUP_JACCARD = 0.6
+DUP_COSINE = 0.90
+EVIDENCE_CHARS = 9000  # how much article text the generator sees
+
+USER_AGENT = os.environ.get("WIKI_USER_AGENT", "WowFacts/1.0 (take-home prototype)")
