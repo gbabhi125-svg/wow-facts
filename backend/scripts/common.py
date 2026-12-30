@@ -27,7 +27,7 @@ TOPICS = [
     "pygmy three-toed sloth",  # little written about it
 ]
 
-client = httpx.Client(timeout=120, headers={"X-Admin-Token": TOKEN} if TOKEN else {})
+client = httpx.Client(timeout=float(os.environ.get("CLIENT_TIMEOUT", "120")), headers={"X-Admin-Token": TOKEN} if TOKEN else {})
 
 
 def post(path: str, body: dict, tries: int = 4) -> dict:

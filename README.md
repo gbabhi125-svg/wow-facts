@@ -6,8 +6,8 @@ A catalogue then serves those facts to readers in milliseconds, never repeating 
 
 Built for the ADIIVA AI/ML intern take-home task.
 
-- **Live app:** _added after deployment_
-- **API:** _added after deployment_ (interactive docs at `/docs`)
+- **Live app:** https://wow-facts.vercel.app
+- **API:** https://wow-facts-api.vercel.app (interactive docs at `/docs`)
 - **Design note:** [`docs/design-note.md`](docs/design-note.md)
 - **Sample output, 10 topics:** [`samples/sample_10_topics.jsonl`](samples/sample_10_topics.jsonl)
 - **Measured results:** [`results/`](results/)
@@ -75,6 +75,21 @@ cd backend && pip install pytest && TEST_DATABASE_URL=postgresql://... pytest -q
 
 The `measure` GitHub Actions workflow runs the 10 sample topics, the benchmark, the evaluation and the
 load test against the deployed API, and commits the results to `results/` and `samples/`.
+
+## Open source models on your own hardware
+
+Two open source models run locally through [Ollama](https://ollama.com): Qwen 2.5 3B and Llama 3.2 3B.
+They cost $0 and are part of the benchmark. On Windows (PowerShell), from the repo root:
+
+```powershell
+ollama pull qwen2.5:3b
+ollama pull llama3.2:3b
+.\scripts\local_benchmark.ps1
+```
+
+The script starts the API on your machine, runs the 10 benchmark topics with the local models, and writes
+`results/benchmark_local.json`. It reads your keys from `backend/.env` (Groq for the audit model, Gemini
+for embeddings, Neon for the catalogue).
 
 ## Where AI coding assistants were used
 

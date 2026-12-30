@@ -25,6 +25,8 @@ class Model:
 PROVIDERS = {
     "groq": {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
     "gemini": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY"},
+    # Open source models run on your own machine with Ollama (free, no key needed).
+    "ollama": {"base_url": os.environ.get("OLLAMA_URL", "http://localhost:11434/v1"), "key_env": "OLLAMA_API_KEY"},
 }
 
 # Default registry. Override any of it with the MODELS_JSON env var
@@ -38,6 +40,9 @@ _DEFAULT_MODELS = [
     Model("gemini-3.5-flash-lite", "gemini", "gemini-3.5-flash-lite", 0.30, 2.50, extra=(("reasoning_effort", "low"),)),
     Model("gemini-3.1-flash-lite", "gemini", "gemini-3.1-flash-lite", 0.25, 1.50, extra=(("reasoning_effort", "low"),)),
     Model("gemini-3.6-flash", "gemini", "gemini-3.6-flash", 0.75, 3.75, extra=(("reasoning_effort", "low"),)),
+    # Open source models on local hardware through Ollama. Cost is $0: no API bill.
+    Model("qwen2.5-3b-local", "ollama", os.environ.get("OLLAMA_QWEN", "qwen2.5:3b"), 0.0, 0.0),
+    Model("llama3.2-3b-local", "ollama", os.environ.get("OLLAMA_LLAMA", "llama3.2:3b"), 0.0, 0.0),
 ]
 
 

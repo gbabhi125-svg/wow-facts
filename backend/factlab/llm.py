@@ -52,13 +52,15 @@ _client: httpx.Client | None = None
 def client() -> httpx.Client:
     global _client
     if _client is None:
-        _client = httpx.Client(timeout=httpx.Timeout(55.0, connect=10.0))
+        _client = httpx.Client(timeout=httpx.Timeout(float(os.environ.get("LLM_TIMEOUT", "55")), connect=10.0))
     return _client
 
 
 def _key(provider: str) -> str:
     env = config.PROVIDERS[provider]["key_env"]
     k = os.environ.get(env, "")
+    if not k and provider == "ollama":
+        return "ollama"  # Ollama ignores the key
     if not k:
         raise LLMError(f"{env} is not set")
     return k

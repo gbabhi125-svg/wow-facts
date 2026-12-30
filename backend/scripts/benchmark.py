@@ -64,5 +64,6 @@ for gen, judge in SETUPS:
         "median_seconds_per_topic": round(statistics.median(secs), 2) if secs else None,
     })
 
-write_json("results/benchmark.json", rows)
-write_json("results/benchmark_raw.json", raw)
+OUT = os.environ.get("BENCH_OUT", "results/benchmark")
+write_json(OUT + ".json", rows)
+write_json(OUT + "_raw.json", raw)
