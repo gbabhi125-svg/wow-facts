@@ -45,6 +45,11 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
 .small-btn { font: 600 15px var(--font-display), sans-serif; min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 12px; background: #FFFFFF; color: var(--ink); }
 .dark-btn { background: var(--ink); color: #FFFFFF; }
 
+/* Reduced motion: keep the gentle floating and fluttering, slowed down, and drop only the
+   fast, large movements (confetti, spinning, cards flying in). */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .cf, .sp, .flip, .pop { animation: none !important; }
+  .fl { animation-duration: 7s; }
+  .b1 { animation-duration: 32s; }
+  .b2 { animation-duration: 38s; }
 }
