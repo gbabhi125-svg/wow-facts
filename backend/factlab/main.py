@@ -351,6 +351,20 @@ def loadtest(key: str, request: Request, rate: int = Query(50, ge=1, le=400), se
     return out
 
 
+@app.get("/v1/admin/provider_models")
+def provider_models(key: str):
+    """Which model ids each provider offers this account right now."""
+    _key_ok(key)
+    out = {}
+    for name, p in config.PROVIDERS.items():
+        try:
+            r = llm.client().get(p["base_url"] + "/models", headers={"Authorization": f"Bearer {llm._key(name)}"})
+            out[name] = sorted(m.get("id", "") for m in r.json().get("data", []))
+        except Exception as e:  # noqa: BLE001
+            out[name] = f"error: {type(e).__name__}"
+    return out
+
+
 @app.get("/v1/admin/results")
 def results(key: str, kind: str | None = None):
     _key_ok(key)
