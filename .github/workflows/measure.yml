@@ -18,7 +18,7 @@ permissions:
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 355
     env:
       API_BASE_URL: ${{ inputs.api_url }}
       ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
@@ -39,17 +39,18 @@ jobs:
         if: contains(inputs.parts, 'benchmark')
         run: python backend/scripts/benchmark.py
       - name: evaluate
-        if: contains(inputs.parts, 'evaluate')
+        if: always() && contains(inputs.parts, 'evaluate')
         run: python backend/scripts/evaluate.py
       - uses: grafana/setup-k6-action@v1
-        if: contains(inputs.parts, 'load')
+        if: always() && contains(inputs.parts, 'load')
       - name: load test
-        if: contains(inputs.parts, 'load')
+        if: always() && contains(inputs.parts, 'load')
         run: |
           mkdir -p results
           k6 run -e BASE="$API_BASE_URL" -e RATE="${{ inputs.rate }}" -e DURATION=60s \
             --summary-export results/loadtest_summary.json loadtest/fetch.js | tee results/loadtest_output.txt || true
       - name: commit results
+        if: always()
         run: |
           git config user.name "G B Abhilash"
           git config user.email "gbabhi125-svg@users.noreply.github.com"
