@@ -99,7 +99,8 @@ def chat_json(model_key: str, system: str, user: str, usage: Usage, step: str, m
     if m.json_mode:
         body["response_format"] = {"type": "json_object"}
     last = None
-    for attempt in range(4):
+    waited = 0.0
+    for attempt in range(7):
         t0 = time.monotonic()
         try:
             r = client().post(url, json=body, headers={"Authorization": f"Bearer {_key(m.provider)}"})
@@ -110,8 +111,15 @@ def chat_json(model_key: str, system: str, user: str, usage: Usage, step: str, m
         secs = time.monotonic() - t0
         if r.status_code == 429 or r.status_code >= 500:
             last = f"{r.status_code} {r.text[:200]}"
-            wait = float(r.headers.get("retry-after", 0) or 0) or 2.0 * (attempt + 1)
-            time.sleep(min(wait, 20))
+            wait = float(r.headers.get("retry-after", 0) or 0)
+            m_wait = re.search(r"try again in ([\d.]+)(ms|s)", r.text)
+            if m_wait:
+                wait = float(m_wait.group(1)) / (1000 if m_wait.group(2) == "ms" else 1)
+            wait = min(max(wait, 2.0 * (attempt + 1)), 30.0)
+            if waited + wait > 90:  # free-tier limits: give up rather than run past the function's time limit
+                break
+            waited += wait
+            time.sleep(wait)
             continue
         if r.status_code == 400 and "reasoning_effort" in body and "reasoning" in r.text.lower():
             body.pop("reasoning_effort")  # this model does not take a reasoning setting
