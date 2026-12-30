@@ -16,9 +16,19 @@ _INNER_STOP = re.compile(r"[.!?]\s+[A-Z]")
 # this list only catches the obvious ones cheaply.
 _BLOCK = re.compile(
     r"\b(sex\w*|naked|porn\w*|suicid\w*|self-harm|drugs?|cocaine|heroin|marijuana|cannabis|alcohol\w*|"
-    r"beer|wine|vodka|whisk(e)?y|drunk|cigarette\w*|smok(e|ing) weed|gore|gory|torture\w*|decapitat\w*)\b",
+    r"beer|wine|vodka|whisk(e)?y|drunk|cigarette\w*|smok(e|ing) weed|gore|gory|torture\w*|decapitat\w*|"
+    r"sperm|semen|mating|mates with|genital\w*|penis|vagina|intercourse|testicle\w*)\b",
     re.I,
 )
+
+
+# Words that are fine for most children but not at the strict level the most careful parent expects.
+_NOT_STRICT = re.compile(r"\b(die[sd]?|dying|death|dead|kill\w*|venom\w*|poison\w*|blood|bite[sd]?|eat(s|en)? (people|humans)|"
+                         r"war|wars|bomb\w*|attack\w*|predator\w*|prey|hunt\w*|destroy\w*|disaster\w*)\b", re.I)
+
+
+def strict_ok(fact: str) -> bool:
+    return _NOT_STRICT.search(fact) is None
 
 
 def subject_words(title: str, aliases: list[str]) -> set[str]:

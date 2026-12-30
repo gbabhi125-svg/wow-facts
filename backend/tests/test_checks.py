@@ -43,3 +43,10 @@ def test_quote_supported():
     src = "The octopus has three hearts and blue blood. It lives in the sea."
     assert quote_supported("has three hearts and blue blood", src)
     assert not quote_supported("has five hearts", src)
+
+
+def test_reproduction_blocked_and_strict_capped():
+    from factlab.checks import strict_ok
+    assert not code_checks("Male octopuses give sperm to the female and then die.", subject_words("Octopus", []))["safe_code"][0]
+    assert not strict_ok("Only blue-ringed octopuses can kill people.")
+    assert strict_ok("Octopuses have three hearts.")

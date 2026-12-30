@@ -6,7 +6,7 @@ import time
 from typing import Callable
 
 from . import config, llm, prompts, wiki
-from .checks import code_checks, quote_supported, subject_words
+from .checks import code_checks, quote_supported, strict_ok, subject_words
 from .textnorm import cosine, jaccard, norm
 
 CHECK_ORDER = ["clear", "true", "safe", "neutral", "age", "fun", "new"]
@@ -140,6 +140,8 @@ def run(
                 "quote": quote, "by": f"{judge_model} + quote match",
             }
             level = str(v.get("level") or "standard")
+            if level == "strict" and not strict_ok(r["text"]):
+                level = "standard"  # code caps the level when the fact mentions death, venom, predators and the like
             ch["safe"] = {"pass": bool(v.get("safe")) and level != "unsafe", "level": level if level != "unsafe" else None,
                           "why": "nothing unsafe found" if v.get("safe") else (why or "judged unsafe"), "by": f"code + {judge_model}"}
             ch["neutral"] = {"pass": bool(v.get("neutral")), "why": "neutral" if v.get("neutral") else (why or "states a belief as fact or is political"), "by": judge_model}
