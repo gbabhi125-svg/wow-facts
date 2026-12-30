@@ -365,6 +365,42 @@ def provider_models(key: str):
     return out
 
 
+@app.get("/v1/admin/batch")
+def batch(key: str, job: str = Query(..., pattern="^(bench|eval|sample)$"), gen: str | None = None,
+          judge: str | None = None, topics: str | None = None):
+    """Run one job over several topics in one call (each topic's result is saved as it finishes)."""
+    _key_ok(key)
+    names = [t.strip() for t in topics.split(",")] if topics else config.SAMPLE_TOPICS
+    out = []
+    for t in names:
+        try:
+            if job == "bench":
+                r = bench_one(key, t, gen or config.GEN_MODEL, judge or config.JUDGE_MODEL, True)
+                out.append({"topic": t, "kept": (r.get("stats") or {}).get("kept"), "error": r.get("error")})
+            elif job == "eval":
+                r = eval_one(key, t)
+                out.append({"topic": t, "kept": (r.get("stats") or {}).get("kept")})
+            else:
+                r = sample_one(key, t)
+                out.append({"topic": t, "run_id": r.get("run_id"), "kept": (r.get("stats") or {}).get("kept")})
+        except Exception as e:  # noqa: BLE001
+            measure.save(job, f"error|{t}", {"topic": t, "error": f"{type(e).__name__}: {e}"})
+            out.append({"topic": t, "error": f"{type(e).__name__}: {str(e)[:200]}"})
+    return out
+
+
+@app.get("/v1/admin/reset")
+def reset(key: str, confirm: str = ""):
+    """Empty the catalogue before the measured runs. Temporary; removed before submission."""
+    _key_ok(key)
+    if confirm != "empty-the-catalogue":
+        raise HTTPException(400, "add confirm=empty-the-catalogue")
+    ready()
+    db.conn().execute("TRUNCATE fact_events, reader_seen, facts, aliases, runs, gen_queue, measure_results, topics RESTART IDENTITY CASCADE")
+    catalogue._alias_cache.clear()
+    return {"emptied": True}
+
+
 @app.get("/v1/admin/results")
 def results(key: str, kind: str | None = None):
     _key_ok(key)

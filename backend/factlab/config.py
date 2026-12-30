@@ -67,7 +67,7 @@ CACHE_TTL_S = float(os.environ.get("CACHE_TTL_S", "30"))
 
 MAX_KEPT = 10
 N_CANDIDATES = 20
-FUN_MIN = 6            # a fact must score at least this on fun (1 to 10)
+FUN_MIN = 7            # a fact must score at least this on fun (1 to 10)
 MAX_CHARS = 140
 MAX_GRADE = 8.0        # Flesch-Kincaid grade ceiling for ages 6 to 12
 YOUNG_GRADE = 4.0      # at or below this, a fact also suits ages 6 to 8
@@ -76,3 +76,9 @@ DUP_COSINE = 0.90
 EVIDENCE_CHARS = 9000  # how much article text the generator sees
 
 USER_AGENT = os.environ.get("WIKI_USER_AGENT", "WowFacts/1.0 (take-home prototype)")
+
+# The 10 sample topics, picked to cover the hard cases in the brief.
+SAMPLE_TOPICS = [
+    "octopus", "volcanoes", "the moon", "Mercury", "godzilla", "cows",
+    "Ganesha", "Sachin Tendulkar", "Mysore Palace", "pygmy three-toed sloth",
+]
