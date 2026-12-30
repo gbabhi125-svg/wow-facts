@@ -304,7 +304,7 @@ def bench_one(key: str, topic: str, gen: str, judge: str, audit: bool = True):
 
 
 @app.get("/v1/admin/eval_one")
-def eval_one(key: str, topic: str, auditors: str = "gpt-oss-120b,gemini-flash"):
+def eval_one(key: str, topic: str, auditors: str = "gpt-oss-120b,gemini-3.6-flash"):
     """Default setup on one topic; two audit models label every kept and rejected candidate."""
     _key_ok(key)
     res = generate_topic(topic, None, None, None, False)

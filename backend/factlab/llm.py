@@ -94,6 +94,8 @@ def chat_json(model_key: str, system: str, user: str, usage: Usage, step: str, m
     }
     if m.provider == "groq":
         body["seed"] = 7
+    for k, v in m.extra:
+        body[k] = v
     if m.json_mode:
         body["response_format"] = {"type": "json_object"}
     last = None
@@ -110,6 +112,9 @@ def chat_json(model_key: str, system: str, user: str, usage: Usage, step: str, m
             last = f"{r.status_code} {r.text[:200]}"
             wait = float(r.headers.get("retry-after", 0) or 0) or 2.0 * (attempt + 1)
             time.sleep(min(wait, 20))
+            continue
+        if r.status_code == 400 and "reasoning_effort" in body and "reasoning" in r.text.lower():
+            body.pop("reasoning_effort")  # this model does not take a reasoning setting
             continue
         if r.status_code == 400 and "response_format" in body:
             body.pop("response_format")  # some models refuse JSON mode; the prompt still asks for JSON

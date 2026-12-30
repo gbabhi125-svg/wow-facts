@@ -19,6 +19,7 @@ class Model:
     price_in: float   # USD per 1M input tokens
     price_out: float  # USD per 1M output tokens
     json_mode: bool = True
+    extra: tuple = ()  # extra request fields, as (name, value) pairs
 
 
 PROVIDERS = {
@@ -29,13 +30,14 @@ PROVIDERS = {
 # Default registry. Override any of it with the MODELS_JSON env var
 # (a JSON list of objects with the same fields) when a provider renames a model.
 _DEFAULT_MODELS = [
-    Model("llama-8b", "groq", "llama-3.1-8b-instant", 0.05, 0.08),
-    Model("llama-70b", "groq", "llama-3.3-70b-versatile", 0.59, 0.79),
-    Model("gpt-oss-20b", "groq", "openai/gpt-oss-20b", 0.17, 0.36),
-    Model("gpt-oss-120b", "groq", "openai/gpt-oss-120b", 0.33, 0.71),
-    Model("qwen3-32b", "groq", "qwen/qwen3-32b", 0.29, 0.59),
-    Model("gemini-flash-lite", "gemini", "gemini-3.1-flash-lite", 0.25, 1.50),
-    Model("gemini-flash", "gemini", "gemini-3.6-flash", 0.75, 3.75),
+    # Groq free tier (what this account can use as of Dec 2026)
+    Model("gpt-oss-20b", "groq", "openai/gpt-oss-20b", 0.17, 0.36, extra=(("reasoning_effort", "low"),)),
+    Model("gpt-oss-120b", "groq", "openai/gpt-oss-120b", 0.33, 0.71, extra=(("reasoning_effort", "low"),)),
+    Model("qwen3.8-27b", "groq", "qwen/qwen3.8-27b", 0.80, 4.00, extra=(("reasoning_effort", "none"),)),
+    # Google Gemini API free tier
+    Model("gemini-2.5-flash-lite", "gemini", "gemini-2.5-flash-lite", 0.10, 0.40),
+    Model("gemini-3.1-flash-lite", "gemini", "gemini-3.1-flash-lite", 0.25, 1.50, extra=(("reasoning_effort", "low"),)),
+    Model("gemini-3.6-flash", "gemini", "gemini-3.6-flash", 0.75, 3.75, extra=(("reasoning_effort", "low"),)),
 ]
 
 
@@ -43,7 +45,7 @@ def _load_models() -> dict[str, Model]:
     raw = os.environ.get("MODELS_JSON")
     models = list(_DEFAULT_MODELS)
     if raw:
-        models = [Model(**m) for m in json.loads(raw)]
+        models = [Model(**{**m, "extra": tuple(tuple(x) for x in m.get("extra", []))}) for m in json.loads(raw)]
     return {m.key: m for m in models}
 
 
@@ -54,7 +56,7 @@ EMBED_PRICE_IN = 0.15  # USD per 1M input tokens, list price
 EMBED_DIMS = 768
 
 # Which model does which job by default (picked from the benchmark).
-GEN_MODEL = os.environ.get("GEN_MODEL", "llama-8b")
+GEN_MODEL = os.environ.get("GEN_MODEL", "gemini-2.5-flash-lite")
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "gpt-oss-20b")
 # The stronger model used only to measure precision and recall, never to keep facts.
 AUDIT_MODEL = os.environ.get("AUDIT_MODEL", "gpt-oss-120b")

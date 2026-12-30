@@ -15,7 +15,7 @@ from common import TOPICS, post, write_json
 
 SETUPS = [s.split(":") for s in os.environ.get(
     "SETUPS",
-    "llama-8b:gpt-oss-20b,gpt-oss-20b:gpt-oss-20b,llama-70b:llama-70b,gemini-flash-lite:gemini-flash-lite,gpt-oss-120b:gpt-oss-120b,llama-8b:gemini-flash-lite",
+    "gemini-2.5-flash-lite:gpt-oss-20b,gpt-oss-20b:gpt-oss-20b,gemini-2.5-flash-lite:gemini-2.5-flash-lite,gemini-3.1-flash-lite:gemini-3.1-flash-lite,gpt-oss-120b:gpt-oss-120b,qwen3.8-27b:qwen3.8-27b,gemini-3.6-flash:gemini-3.6-flash",
 ).split(",")]
 CHECKS = ["clear", "true", "safe", "neutral", "age", "fun", "new"]
 
