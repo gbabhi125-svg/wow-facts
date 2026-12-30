@@ -136,3 +136,13 @@ def test_jsonl_has_lumenref(api):
     rows = [json.loads(l) for l in lines]
     assert rows and all(r["lumenRef"] == "K7-heron" for r in rows)
     assert {r["status"] for r in rows} == {"kept", "rejected"}
+
+
+def test_measure_jobs(api):
+    b = api.get("/v1/admin/bench_one", params={"key": "test-token", "topic": "cows", "gen": "llama-8b", "judge": "gpt-oss-20b"}).json()
+    assert b["stats"]["kept"] >= 1 and "audit" in b
+    e = api.get("/v1/admin/eval_one", params={"key": "test-token", "topic": "cows"}).json()
+    assert e["candidates"] and set(e["votes"]) == {"gpt-oss-120b", "gemini-flash"}
+    rows = api.get("/v1/admin/results", params={"key": "test-token"}).json()
+    assert {r["kind"] for r in rows} >= {"bench", "eval"}
+    assert api.get("/v1/admin/results", params={"key": "wrong"}).status_code == 403

@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
-from . import catalogue, config, db, llm, pipeline, prompts, wiki
+from . import catalogue, config, db, llm, measure, pipeline, prompts, wiki
 from .export import run_to_jsonl
 
 app = FastAPI(title="Wow Facts", version="1.0")
@@ -271,6 +271,91 @@ def admin_audit(body: AuditIn, x_admin_token: str | None = Header(None)):
         raise HTTPException(502, str(e)) from e
     res = out.get("results", []) if isinstance(out, dict) else out
     return {"model": model, "results": res, "usage": usage.as_dict()}
+
+
+# ---------- measurement jobs (admin only; GET so they can be started from a browser) ----------
+
+def _key_ok(key: str | None) -> None:
+    require_admin(key)
+
+
+@app.get("/v1/admin/bench_one")
+def bench_one(key: str, topic: str, gen: str, judge: str, audit: bool = True):
+    """One topic through one model setup, nothing saved to the catalogue, precision labelled by the audit model."""
+    _key_ok(key)
+    t0 = time.monotonic()
+    try:
+        res = generate_topic(topic, None, gen, judge, False)
+    except HTTPException as e:
+        out = {"topic": topic, "gen": gen, "judge": judge, "error": str(e.detail)}
+        measure.save("bench", f"{gen}|{judge}|{topic}", out)
+        return out
+    out = {"topic": topic, "gen": gen, "judge": judge, **measure.summarize_run(res)} if res.get("resolved") else {"topic": topic, "gen": gen, "judge": judge, "note": "no article"}
+    if audit and res.get("kept"):
+        art = _article(res["resolved"]["title"])
+        try:
+            labels, usage = measure.audit_labels(config.AUDIT_MODEL, art.text, art.title, [k["text"] for k in res["kept"]])
+            out["audit"] = {"model": config.AUDIT_MODEL, "labels": labels, "usage": usage}
+        except llm.LLMError as e:
+            out["audit"] = {"error": str(e)}
+    out["wall_seconds"] = round(time.monotonic() - t0, 2)
+    measure.save("bench", f"{gen}|{judge}|{topic}", out)
+    return out
+
+
+@app.get("/v1/admin/eval_one")
+def eval_one(key: str, topic: str, auditors: str = "gpt-oss-120b,gemini-flash"):
+    """Default setup on one topic; two audit models label every kept and rejected candidate."""
+    _key_ok(key)
+    res = generate_topic(topic, None, None, None, False)
+    if not res.get("resolved"):
+        out = {"topic": topic, "note": "no article"}
+        measure.save("eval", topic, out)
+        return out
+    art = _article(res["resolved"]["title"])
+    cands = res["kept"] + [r for r in res["rejected"] if r.get("failed_check") not in ("new", "rank")]
+    texts = [c["text"] for c in cands]
+    votes = {}
+    for m in auditors.split(","):
+        try:
+            votes[m], _ = measure.audit_labels(m, art.text, art.title, texts)
+        except llm.LLMError as e:
+            votes[m] = {"error": str(e)}
+    out = {"topic": topic, **measure.summarize_run(res),
+           "candidates": [{"text": c["text"], "status": c["status"], "failed_check": c.get("failed_check")} for c in cands],
+           "votes": votes}
+    measure.save("eval", topic, out)
+    return out
+
+
+@app.get("/v1/admin/sample_one")
+def sample_one(key: str, topic: str):
+    """Default setup on one topic, saved to the catalogue (these are the sample topics)."""
+    _key_ok(key)
+    res = generate_topic(topic, None, None, None, True)
+    out = {"topic": topic, "run_id": res.get("run_id"), "stats": res.get("stats"),
+           "resolved": (res.get("resolved") or {}).get("title")}
+    measure.save("sample", topic, out)
+    return out
+
+
+@app.get("/v1/admin/loadtest")
+def loadtest(key: str, request: Request, rate: int = Query(50, ge=1, le=400), seconds: int = Query(20, ge=5, le=120),
+             target: str | None = None):
+    """Fire fetches at a steady rate at this API's public URL and record the server-side time of each."""
+    _key_ok(key)
+    base = target or str(request.base_url)
+    out = measure.load_test(base, rate, seconds)
+    out["target"] = base
+    measure.save("load", f"{rate}rps", out)
+    return out
+
+
+@app.get("/v1/admin/results")
+def results(key: str, kind: str | None = None):
+    _key_ok(key)
+    ready()
+    return measure.rows(kind)
 
 
 @app.exception_handler(RuntimeError)

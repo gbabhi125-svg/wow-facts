@@ -88,3 +88,12 @@ CREATE TABLE IF NOT EXISTS evidence_cache (
   article    JSONB NOT NULL,
   fetched_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Results of measurement jobs (benchmark, evaluation, load test), read back by the scripts.
+CREATE TABLE IF NOT EXISTS measure_results (
+  id       BIGSERIAL PRIMARY KEY,
+  kind     TEXT NOT NULL,
+  label    TEXT NOT NULL,
+  result   JSONB NOT NULL,
+  at       TIMESTAMPTZ NOT NULL DEFAULT now()
+);
