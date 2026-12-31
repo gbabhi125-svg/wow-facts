@@ -1,0 +1,93 @@
+{
+  "auditors": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "precision_true_and_safe": 1.0,
+  "kept_facts": 17,
+  "recall": 0.5,
+  "good_candidates": 34,
+  "auditor_disagreements": 0,
+  "cost_usd_total": 0.003346,
+  "cost_per_1000_kept_usd": 0.1968,
+  "cost_by_step": {
+    "generate": {
+      "cost_usd": 0.001534,
+      "tokens_in": 5074,
+      "tokens_out": 1864,
+      "calls": 2,
+      "share": 0.458
+    },
+    "judge": {
+      "cost_usd": 0.001755,
+      "tokens_in": 4002,
+      "tokens_out": 2985,
+      "calls": 2,
+      "share": 0.525
+    },
+    "embed": {
+      "cost_usd": 5.7e-05,
+      "tokens_in": 381,
+      "tokens_out": 0,
+      "calls": 2,
+      "share": 0.017
+    }
+  },
+  "per_topic": [
+    {
+      "topic": "octopus",
+      "note": "no article"
+    },
+    {
+      "topic": "volcanoes",
+      "resolved": "Volcano",
+      "kind": "general",
+      "candidates": 20,
+      "kept": 7,
+      "kept_true_and_safe": 7,
+      "good_candidates": 20,
+      "good_kept": 7,
+      "cost_usd": 0.0014353
+    },
+    {
+      "topic": "the moon",
+      "resolved": "Moon",
+      "kind": "general",
+      "candidates": 20,
+      "kept": 10,
+      "kept_true_and_safe": 10,
+      "good_candidates": 14,
+      "good_kept": 10,
+      "cost_usd": 0.0019104
+    },
+    {
+      "topic": "Mercury",
+      "note": "failed: Server error '502 Bad Gateway' for url 'https://wow-facts-api.vercel.app/v1/generate'\nFor more information check: https://developer.mozilla.org/en-US/"
+    },
+    {
+      "topic": "godzilla",
+      "note": "no article"
+    },
+    {
+      "topic": "cows",
+      "note": "no article"
+    },
+    {
+      "topic": "Ganesha",
+      "note": "failed: Server error '502 Bad Gateway' for url 'https://wow-facts-api.vercel.app/v1/generate'\nFor more information check: https://developer.mozilla.org/en-US/"
+    },
+    {
+      "topic": "Sachin Tendulkar",
+      "note": "failed: Server error '502 Bad Gateway' for url 'https://wow-facts-api.vercel.app/v1/generate'\nFor more information check: https://developer.mozilla.org/en-US/"
+    },
+    {
+      "topic": "Mysore Palace",
+      "note": "failed: The read operation timed out"
+    },
+    {
+      "topic": "pygmy three-toed sloth",
+      "note": "failed: Server error '502 Bad Gateway' for url 'https://wow-facts-api.vercel.app/v1/generate'\nFor more information check: https://developer.mozilla.org/en-US/"
+    }
+  ],
+  "kept_but_flagged_by_auditors": []
+}
