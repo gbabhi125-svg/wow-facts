@@ -16,7 +16,7 @@ import sys
 
 from common import TOPICS, post, write_json
 
-AUDITORS = os.environ.get("AUDITORS", "gemini-3.6-flash,gemini-3.5-flash-lite").split(",")
+AUDITORS = os.environ.get("AUDITORS", "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",")
 
 per_topic, steps = [], {}
 k_total = k_good = cand_good = kept_good = 0
@@ -38,8 +38,16 @@ for topic in TOPICS:
     texts = [c["text"] for c in cands]
     votes = []
     for model in AUDITORS:
-        a = post("/v1/admin/audit", {"title": title, "facts": texts, "model": model})
-        votes.append({int(x.get("id", -1)): x for x in a.get("results", [])})
+        got = {}
+        for start in range(0, len(texts), 8):  # small batches stay well inside the server time limit
+            try:
+                a = post("/v1/admin/audit", {"title": title, "facts": texts[start:start + 8], "model": model})
+            except Exception as e:
+                print(f"{topic}: audit batch failed with {model}: {str(e)[:120]}")
+                continue
+            for x in a.get("results", []):
+                got[int(x.get("id", -1)) + start] = x
+        votes.append(got)
     kept_ids = {c["id"] for c in res["kept"]}
     t_good = t_kept_good = t_cand_good = 0
     for i, c in enumerate(cands):
