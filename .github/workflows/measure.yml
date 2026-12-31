@@ -33,10 +33,10 @@ jobs:
         if: contains(inputs.parts, 'seed')
         run: python backend/scripts/seed.py
       - name: samples
-        if: contains(inputs.parts, 'samples')
+        if: always() && contains(inputs.parts, 'samples')
         run: python backend/scripts/run_samples.py
       - name: benchmark
-        if: contains(inputs.parts, 'benchmark')
+        if: always() && contains(inputs.parts, 'benchmark')
         run: python backend/scripts/benchmark.py
       - name: evaluate
         if: always() && contains(inputs.parts, 'evaluate')

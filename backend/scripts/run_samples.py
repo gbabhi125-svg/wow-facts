@@ -7,7 +7,12 @@ from common import ROOT, TOPICS, get, post, write_json
 
 lines, summary = [], []
 for topic in TOPICS:
-    res = post("/v1/generate", {"topic": topic, "save": True})
+    try:
+        res = post("/v1/generate", {"topic": topic, "save": True})
+    except Exception as e:  # one failed topic should not lose the other nine
+        print(f"{topic}: failed {e}", file=sys.stderr)
+        summary.append({"topic": topic, "kept": 0, "error": str(e)[:200]})
+        continue
     if not res.get("run_id"):
         print(f"{topic}: no article", file=sys.stderr)
         summary.append({"topic": topic, "kept": 0, "note": res.get("note")})

@@ -25,7 +25,11 @@ disagree = 0
 failures = []
 
 for topic in TOPICS:
-    res = post("/v1/generate", {"topic": topic, "save": False})
+    try:
+        res = post("/v1/generate", {"topic": topic, "save": False})
+    except Exception as e:  # skip the topic and say so, rather than losing the whole evaluation
+        per_topic.append({"topic": topic, "note": f"failed: {str(e)[:150]}"})
+        continue
     if not res.get("resolved"):
         per_topic.append({"topic": topic, "note": "no article"})
         continue
