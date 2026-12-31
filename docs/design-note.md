@@ -67,12 +67,12 @@ Postgres is partitioned by topic and holds facts, evidence and the audit trail w
 
 | Item | Estimate |
 | --- | --- |
-| Generation, 3M kept facts a month at {{COST_PER_1000}} per 1,000 (batch pricing about halves it) | {{GEN_MONTHLY}} |
+| Generation, 3M kept facts a month at $0.27 per 1,000 (batch pricing about halves it) | ~$810 |
 | API servers for 2,000 fetches a second peak (6 small ARM containers) | ~$320 |
 | Redis cluster, 3 nodes with ~40 GB memory | ~$500 |
 | Postgres primary + 2 replicas, ~400 GB (facts, evidence, embeddings as halfvec) | ~$1,100 |
 | Load balancer, network, logs, backups | ~$300 |
-| **Total** | **{{TOTAL_MONTHLY}}** |
+| **Total** | **~$3,030 a month** |
 
 ## 3. Benchmark
 
