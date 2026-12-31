@@ -16,7 +16,7 @@ import sys
 
 from common import TOPICS, post, write_json
 
-AUDITORS = os.environ.get("AUDITORS", "gpt-oss-120b,gemini-3.6-flash").split(",")
+AUDITORS = os.environ.get("AUDITORS", "gemini-3.6-flash,gemini-3.5-flash-lite").split(",")
 
 per_topic, steps = [], {}
 k_total = k_good = cand_good = kept_good = 0
