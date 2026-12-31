@@ -1,0 +1,3670 @@
+[
+  {
+    "setup": "gemini-3.1-flash-lite writes, gpt-oss-20b checks",
+    "topic": "octopus",
+    "stats": {
+      "candidates": 10,
+      "kept": 6,
+      "rejected": 4,
+      "cost_usd": 0.0021937,
+      "cost_per_1000_kept_usd": 0.3656,
+      "seconds": 84.17,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4074,
+        "tokens_out": 1498,
+        "cost_usd": 0.0021937,
+        "model_seconds": 7.18,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2673,
+            "tokens_out": 658,
+            "cost_usd": 0.0016553
+          },
+          "judge:gpt-oss-20b": {
+            "calls": 1,
+            "tokens_in": 1297,
+            "tokens_out": 840,
+            "cost_usd": 0.0005229
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 104,
+            "tokens_out": 0,
+            "cost_usd": 1.56e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "An octopus can squeeze its soft body through a hole as small as one inch wide.",
+      "An octopus has blue blood because of a special protein that carries oxygen.",
+      "An octopus has three hearts to help pump blood through its body.",
+      "An octopus has arms that can sense light even if its head is hidden.",
+      "An octopus can squirt a cloud of ink to hide from hungry predators.",
+      "An octopus is one of the smartest animals that does not have a backbone."
+    ],
+    "rejected": [
+      {
+        "text": "An octopus is venomous, but only the blue-ringed octopus is dangerous to humans.",
+        "failed": "age",
+        "why": "reading grade 10.1, above 9.0"
+      },
+      {
+        "text": "The smallest octopus is only one inch long, which is about the size of a grape.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "An octopus uses its two back arms to walk along the ocean floor.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Many people used to believe that a giant octopus called the kraken was a scary sea monster.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gpt-oss-20b checks",
+    "topic": "the moon",
+    "stats": {
+      "candidates": 10,
+      "kept": 5,
+      "rejected": 5,
+      "cost_usd": 0.002306,
+      "cost_per_1000_kept_usd": 0.4612,
+      "seconds": 45.79,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4239,
+        "tokens_out": 1713,
+        "cost_usd": 0.002306,
+        "model_seconds": 6.97,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2660,
+            "tokens_out": 665,
+            "cost_usd": 0.0016625
+          },
+          "judge:gpt-oss-20b": {
+            "calls": 1,
+            "tokens_in": 1467,
+            "tokens_out": 1048,
+            "cost_usd": 0.0006267
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 112,
+            "tokens_out": 0,
+            "cost_usd": 1.68e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "The Moon is the only place beyond Earth that humans have ever visited.",
+      "The Moon likely formed after a giant space rock the size of Mars crashed into Earth long ago.",
+      "The Moon is about one-quarter the size of Earth, which is roughly as wide as the United States.",
+      "The Moon has very weak gravity, so you would weigh only one-sixth as much as you do on Earth.",
+      "The Moon looks about the same size as the Sun in our sky, which lets it cover the Sun during an eclipse."
+    ],
+    "rejected": [
+      {
+        "text": "The Moon is covered in a layer of fine dust made from rocks that were smashed by space impacts.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The Moon looks very bright in the night sky, but its surface is actually as dark as asphalt.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The Moon always shows the same side to Earth because it spins at the same speed it orbits us.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The Moon has dark plains called seas that were formed by ancient lava flows.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The Moon takes about 29 and a half days to travel all the way around Earth.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gpt-oss-20b checks",
+    "topic": "godzilla",
+    "stats": {
+      "candidates": 10,
+      "kept": 1,
+      "rejected": 9,
+      "cost_usd": 0.0019318,
+      "cost_per_1000_kept_usd": 1.9318,
+      "seconds": 30.35,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3516,
+        "tokens_out": 1113,
+        "cost_usd": 0.0019318,
+        "model_seconds": 7.37,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2494,
+            "tokens_out": 644,
+            "cost_usd": 0.0015895
+          },
+          "judge:gpt-oss-20b": {
+            "calls": 1,
+            "tokens_in": 1006,
+            "tokens_out": 469,
+            "cost_usd": 0.0003399
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 16,
+            "tokens_out": 0,
+            "cost_usd": 2.4e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Godzilla is often called the \"King of the Monsters\" in the movies."
+    ],
+    "rejected": [
+      {
+        "text": "In the films, Godzilla's name might be a mix of the Japanese words for \"gorilla\" and \"whale.\"",
+        "failed": "clear",
+        "why": "does not end like a sentence"
+      },
+      {
+        "text": "Godzilla can be as tall as a skyscraper, growing over 100 meters high in some movies.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Godzilla does not eat people, but instead gets energy from radiation and eats big fish.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "In comic books, Godzilla has fought against famous heroes like the Avengers and the Justice League.",
+        "failed": "age",
+        "why": "reading grade 9.8, above 9.0"
+      },
+      {
+        "text": "The actor who played Godzilla in the first movies was a judo expert who used his skills to choreograph the fights.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Godzilla has a special move called an \"atomic heat beam\" that shoots a radioactive blast from its jaws.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Godzilla's look was created by mixing parts of a T-Rex, an Iguanodon, a Stegosaurus, and an alligator.",
+        "failed": "age",
+        "why": "reading grade 11.1, above 9.0"
+      },
+      {
+        "text": "In the original Japanese films, Godzilla is treated as gender-neutral, like a force of nature.",
+        "failed": "age",
+        "why": "reading grade 9.8, above 9.0"
+      },
+      {
+        "text": "Godzilla has had children in the movies, including characters named Godzilla Junior and Minilla.",
+        "failed": "age",
+        "why": "reading grade 12.6, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gpt-oss-20b checks",
+    "topic": "Ganesha",
+    "stats": {
+      "candidates": 10,
+      "kept": 6,
+      "rejected": 4,
+      "cost_usd": 0.0021794,
+      "cost_per_1000_kept_usd": 0.3632,
+      "seconds": 7.28,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4150,
+        "tokens_out": 1372,
+        "cost_usd": 0.0021794,
+        "model_seconds": 7.27,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2834,
+            "tokens_out": 663,
+            "cost_usd": 0.001703
+          },
+          "judge:gpt-oss-20b": {
+            "calls": 1,
+            "tokens_in": 1186,
+            "tokens_out": 709,
+            "cost_usd": 0.0004569
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 130,
+            "tokens_out": 0,
+            "cost_usd": 1.95e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Ganesha is often shown holding his own broken tusk in one of his hands.",
+      "Ganesha is easy to spot because he has an elephant head and four arms.",
+      "People believe Ganesha is the special god who helps remove obstacles and brings good luck.",
+      "While Ganesha usually has four arms, some of his forms can have as many as sixteen arms.",
+      "Ganesha is called the 'Pratham Pujya,' which means he is the first god worshipped before any other deity.",
+      "Ganesha is known as a patron of letters and learning, so people ask for his help during writing sessions."
+    ],
+    "rejected": [
+      {
+        "text": "Ganesha has a big pot belly because some stories say he holds all the universes of the past, present, and future inside him.",
+        "failed": "age",
+        "why": "reading grade 10.3, above 9.0"
+      },
+      {
+        "text": "The name Ganesha comes from words meaning 'lord' and 'group,' which can mean he is the master of all created categories.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "In the Tamil language, Ganesha is called Pillaiyar, which some think means 'young elephant.'",
+        "failed": "clear",
+        "why": "does not end like a sentence"
+      },
+      {
+        "text": "Ganesha is sometimes shown dancing, which is a very popular way to picture him.",
+        "failed": "age",
+        "why": "reading grade 9.3, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gpt-oss-20b checks",
+    "topic": "Mysore Palace",
+    "stats": {
+      "candidates": 7,
+      "kept": 2,
+      "rejected": 5,
+      "cost_usd": 0.0016889,
+      "cost_per_1000_kept_usd": 0.8445,
+      "seconds": 5.08,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3507,
+        "tokens_out": 898,
+        "cost_usd": 0.0016889,
+        "model_seconds": 5.08,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2604,
+            "tokens_out": 493,
+            "cost_usd": 0.0013905
+          },
+          "judge:gpt-oss-20b": {
+            "calls": 1,
+            "tokens_in": 858,
+            "tokens_out": 405,
+            "cost_usd": 0.0002917
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 45,
+            "tokens_out": 0,
+            "cost_usd": 6.7e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "In the past, Mysore Palace was so busy that 10,000 people worked there at the same time.",
+      "Mysore Palace is not just a museum; the royal family still lives in part of the building today."
+    ],
+    "rejected": [
+      {
+        "text": "Mysore Palace hosts a big festival every year that ends with a parade of elephants.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "The famous teacher known as the 'Father of Modern Yoga' once taught classes inside Mysore Palace.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Mysore Palace was rebuilt using stone and iron after a fire destroyed much of the old wooden building.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Thousands of workers helped build Mysore Palace, carving beautiful designs into the stone and wood.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Many people believe the land near Mysore Palace is special because a goddess once defeated a demon king there.",
+        "failed": "age",
+        "why": "reading grade 9.2, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "octopus",
+    "stats": {
+      "candidates": 5,
+      "kept": 5,
+      "rejected": 0,
+      "cost_usd": 0.0028887,
+      "cost_per_1000_kept_usd": 0.5777,
+      "seconds": 7.79,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3547,
+        "tokens_out": 735,
+        "cost_usd": 0.0028887,
+        "model_seconds": 7.79,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2673,
+            "tokens_out": 225,
+            "cost_usd": 0.0013644
+          },
+          "judge:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 788,
+            "tokens_out": 510,
+            "cost_usd": 0.0015114
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 86,
+            "tokens_out": 0,
+            "cost_usd": 1.29e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Each of the eight arms on an octopus can sense and respond to light.",
+      "An octopus can squeeze its soft body through very tiny gaps.",
+      "Every octopus has three different hearts to pump blood through its body.",
+      "The blue-ringed octopuses are the only ones known to be deadly to humans.",
+      "Octopuses have blue blood because of a special protein that carries oxygen."
+    ],
+    "rejected": []
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "volcanoes",
+    "stats": {
+      "candidates": 3,
+      "kept": 0,
+      "rejected": 3,
+      "cost_usd": 0.0012342,
+      "cost_per_1000_kept_usd": null,
+      "seconds": 16.06,
+      "usage": {
+        "calls": 1,
+        "tokens_in": 2439,
+        "tokens_out": 201,
+        "cost_usd": 0.0012342,
+        "model_seconds": 1.34,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2439,
+            "tokens_out": 201,
+            "cost_usd": 0.0012342
+          }
+        }
+      }
+    },
+    "kept": [],
+    "rejected": [
+      {
+        "text": "Most volcanoes on Earth are found underwater because most of Earth's plate boundaries are underwater.",
+        "failed": "age",
+        "why": "reading grade 10.7, above 9.0"
+      },
+      {
+        "text": "Venus and Mars also have significant volcanoes.",
+        "failed": "age",
+        "why": "reading grade 10.7, above 9.0"
+      },
+      {
+        "text": "Active mud volcanoes tend to involve temperatures much lower than those of igneous volcanoes.",
+        "failed": "age",
+        "why": "reading grade 10.9, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "the moon",
+    "stats": {
+      "candidates": 5,
+      "kept": 5,
+      "rejected": 0,
+      "cost_usd": 0.0030953,
+      "cost_per_1000_kept_usd": 0.6191,
+      "seconds": 5.61,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3619,
+        "tokens_out": 809,
+        "cost_usd": 0.0030953,
+        "model_seconds": 5.61,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2660,
+            "tokens_out": 263,
+            "cost_usd": 0.0014555
+          },
+          "judge:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 873,
+            "tokens_out": 546,
+            "cost_usd": 0.0016269
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 86,
+            "tokens_out": 0,
+            "cost_usd": 1.29e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "The Moon formed when a giant body smashed into Earth long ago.",
+      "The Moon is the only celestial body beyond Earth that humans have visited.",
+      "The Moon shines bright in the night sky, but its surface is as dark as asphalt.",
+      "The Moon always shows the same near side to Earth because of tidal forces.",
+      "The Moon has a surface gravity that is about one-sixth of Earth's."
+    ],
+    "rejected": []
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "Mercury",
+    "stats": {
+      "candidates": 4,
+      "kept": 4,
+      "rejected": 0,
+      "cost_usd": 0.0025589,
+      "cost_per_1000_kept_usd": 0.6397,
+      "seconds": 7.73,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3555,
+        "tokens_out": 601,
+        "cost_usd": 0.0025589,
+        "model_seconds": 4.44,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2683,
+            "tokens_out": 162,
+            "cost_usd": 0.0012099
+          },
+          "judge:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 805,
+            "tokens_out": 439,
+            "cost_usd": 0.001339
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 67,
+            "tokens_out": 0,
+            "cost_usd": 1e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Mercury can get as hot as 420 \u00b0C during the day and drop to -170 \u00b0C at night.",
+      "Mercury is the smallest planet in the whole Solar System.",
+      "Mercury moves across the sky faster than any other planet.",
+      "Scientists think there could be water ice hiding inside dark craters on Mercury."
+    ],
+    "rejected": []
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "godzilla",
+    "stats": {
+      "candidates": 5,
+      "kept": 3,
+      "rejected": 2,
+      "cost_usd": 0.0025302,
+      "cost_per_1000_kept_usd": 0.8434,
+      "seconds": 5.84,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3418,
+        "tokens_out": 606,
+        "cost_usd": 0.0025302,
+        "model_seconds": 3.16,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2494,
+            "tokens_out": 203,
+            "cost_usd": 0.0012557
+          },
+          "judge:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 856,
+            "tokens_out": 403,
+            "cost_usd": 0.0012643
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 68,
+            "tokens_out": 0,
+            "cost_usd": 1.02e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "In the films, Godzilla has a signature weapon called an atomic heat beam that shoots from its jaws.",
+      "In the films, Godzilla was named after a Toho worker who loved whale meat and had a strong build.",
+      "In the films, Godzilla is a prehistoric sea monster that grows up to 100 m tall."
+    ],
+    "rejected": [
+      {
+        "text": "In the films, Godzilla has battled many characters, including Charles Barkley and the Avengers.",
+        "failed": "age",
+        "why": "reading grade 10.1, above 9.0"
+      },
+      {
+        "text": "In the films, the skin texture of Godzilla was inspired by scars on survivors of Hiroshima.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "cows",
+    "stats": {
+      "candidates": 5,
+      "kept": 1,
+      "rejected": 4,
+      "cost_usd": 0.0025053,
+      "cost_per_1000_kept_usd": 2.5053,
+      "seconds": 3.23,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 1845,
+        "tokens_out": 782,
+        "cost_usd": 0.0025053,
+        "model_seconds": 3.23,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 1063,
+            "tokens_out": 238,
+            "cost_usd": 0.0009139
+          },
+          "judge:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 761,
+            "tokens_out": 544,
+            "cost_usd": 0.0015883
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 21,
+            "tokens_out": 0,
+            "cost_usd": 3.1e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "An early computer version of bulls and cows became so popular it clogged the system."
+    ],
+    "rejected": [
+      {
+        "text": "Any secret number in bulls and cows can always be solved within seven turns.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Bulls and cows is an older game than the popular board game Mastermind.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Bulls and cows can be played with letters that spell a five-letter word.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Matching digits in their right positions are called bulls in the game.",
+        "failed": "fun",
+        "why": "fun 4/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "Ganesha",
+    "stats": {
+      "candidates": 5,
+      "kept": 3,
+      "rejected": 2,
+      "cost_usd": 0.0025307,
+      "cost_per_1000_kept_usd": 0.8436,
+      "seconds": 2.53,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3611,
+        "tokens_out": 582,
+        "cost_usd": 0.0025307,
+        "model_seconds": 2.53,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2834,
+            "tokens_out": 248,
+            "cost_usd": 0.0014702
+          },
+          "judge:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 726,
+            "tokens_out": 334,
+            "cost_usd": 0.0010528
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 51,
+            "tokens_out": 0,
+            "cost_usd": 7.6e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Ganesha holds his own broken tusk in one hand and eats a sweet with his trunk.",
+      "Ganesha has the head of an elephant and a big belly.",
+      "Some people believe Ganesha was created by Parvati out of clay to protect her."
+    ],
+    "rejected": [
+      {
+        "text": "Ganesha is known as the remover of obstacles and bringer of good luck.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Ganesha is often called the god of beginnings and is honoured at the start of ceremonies.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "Sachin Tendulkar",
+    "stats": {
+      "candidates": 5,
+      "kept": 1,
+      "rejected": 4,
+      "cost_usd": 0.0027514,
+      "cost_per_1000_kept_usd": 2.7513,
+      "seconds": 3.87,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3667,
+        "tokens_out": 662,
+        "cost_usd": 0.0027514,
+        "model_seconds": 3.86,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2878,
+            "tokens_out": 183,
+            "cost_usd": 0.0013209
+          },
+          "judge:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 764,
+            "tokens_out": 479,
+            "cost_usd": 0.0014267
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 25,
+            "tokens_out": 0,
+            "cost_usd": 3.8e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Sachin Tendulkar once trained to be a fast bowler, but a coach told him to focus on batting instead."
+    ],
+    "rejected": [
+      {
+        "text": "Sachin Tendulkar is the only batsman in cricket history to score 100 international centuries.",
+        "failed": "age",
+        "why": "reading grade 14.0, above 9.0"
+      },
+      {
+        "text": "As a young boy, Sachin Tendulkar was a bully and often picked fights with new kids at school.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Sachin Tendulkar served as a ball boy in the 1987 Cricket World Cup.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Sachin Tendulkar idolized tennis player John McEnroe and grew his hair long to look like him.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "Mysore Palace",
+    "stats": {
+      "candidates": 3,
+      "kept": 2,
+      "rejected": 1,
+      "cost_usd": 0.0022393,
+      "cost_per_1000_kept_usd": 1.1197,
+      "seconds": 11.33,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3387,
+        "tokens_out": 492,
+        "cost_usd": 0.0022393,
+        "model_seconds": 3.67,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2604,
+            "tokens_out": 124,
+            "cost_usd": 0.0010912
+          },
+          "judge:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 738,
+            "tokens_out": 368,
+            "cost_usd": 0.0011414
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 45,
+            "tokens_out": 0,
+            "cost_usd": 6.7e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Mysore Palace was rebuilt after a fire destroyed part of it during a wedding in 1897.",
+      "Mysore Palace had about 10,000 workers by 1868, which was one out of every six people in the city."
+    ],
+    "rejected": [
+      {
+        "text": "Mysore Palace has more than four million visitors every year as of 2024.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "topic": "pygmy three-toed sloth",
+    "stats": {
+      "candidates": 5,
+      "kept": 3,
+      "rejected": 2,
+      "cost_usd": 0.0028656,
+      "cost_per_1000_kept_usd": 0.9552,
+      "seconds": 3.18,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3442,
+        "tokens_out": 737,
+        "cost_usd": 0.0028656,
+        "model_seconds": 3.18,
+        "by_step": {
+          "generate:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2600,
+            "tokens_out": 286,
+            "cost_usd": 0.001495
+          },
+          "judge:gemini-3.5-flash-lite": {
+            "calls": 1,
+            "tokens_in": 779,
+            "tokens_out": 451,
+            "cost_usd": 0.0013612
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 63,
+            "tokens_out": 0,
+            "cost_usd": 9.4e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Three-toed sloths climb down from the trees just once a week to poop on the ground.",
+      "Three-toed sloths are surprisingly great swimmers despite being very slow in trees!",
+      "Algae grows on the fur of three-toed sloths, giving them a greenish color that helps them hide."
+    ],
+    "rejected": [
+      {
+        "text": "It takes about a full month for just a single leaf to pass through a three-toed sloth's stomach!",
+        "failed": "clear",
+        "why": "starts with a pronoun instead of naming its subject"
+      },
+      {
+        "text": "Three-toed sloths have special belly organs attached to their ribs so their lungs do not get squished.",
+        "failed": "true",
+        "why": "The source mentions abdominal organs attached to lower ribs, but says nothing about belly organs attached specifically so lungs do not get squished (it mentions preventing compression of lungs when hanging, but the wording in the fact is slightly off and too complex)."
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "octopus",
+    "stats": {
+      "candidates": 10,
+      "kept": 8,
+      "rejected": 2,
+      "cost_usd": 0.0033943,
+      "cost_per_1000_kept_usd": 0.4243,
+      "seconds": 10.92,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4033,
+        "tokens_out": 1600,
+        "cost_usd": 0.0033943,
+        "model_seconds": 8.06,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2673,
+            "tokens_out": 658,
+            "cost_usd": 0.0016553
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 1221,
+            "tokens_out": 942,
+            "cost_usd": 0.0017182
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 139,
+            "tokens_out": 0,
+            "cost_usd": 2.08e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "An octopus can squeeze its soft body through a hole as small as one inch wide.",
+      "An octopus has arms that can sense light even if its head is hidden.",
+      "An octopus has three hearts to help pump blood through its body.",
+      "The smallest octopus is only one inch long, which is about the size of a grape.",
+      "An octopus has blue blood because of a special protein that carries oxygen.",
+      "An octopus uses its two back arms to walk along the ocean floor.",
+      "An octopus can squirt a cloud of ink to hide from hungry predators.",
+      "An octopus is one of the smartest animals that does not have a backbone."
+    ],
+    "rejected": [
+      {
+        "text": "An octopus is venomous, but only the blue-ringed octopus is dangerous to humans.",
+        "failed": "age",
+        "why": "reading grade 10.1, above 9.0"
+      },
+      {
+        "text": "Many people used to believe that a giant octopus called the kraken was a scary sea monster.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "volcanoes",
+    "stats": {
+      "candidates": 10,
+      "kept": 6,
+      "rejected": 4,
+      "cost_usd": 0.003283,
+      "cost_per_1000_kept_usd": 0.5472,
+      "seconds": 5.41,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3870,
+        "tokens_out": 1551,
+        "cost_usd": 0.003283,
+        "model_seconds": 5.4,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2439,
+            "tokens_out": 641,
+            "cost_usd": 0.0015712
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 1321,
+            "tokens_out": 910,
+            "cost_usd": 0.0016952
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 110,
+            "tokens_out": 0,
+            "cost_usd": 1.65e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Some moons in space have ice volcanoes called cryovolcanoes.",
+      "Volcanic ash can block the Sun and make the whole Earth cooler for a while.",
+      "Some volcanoes are not mountains at all, but flat cracks in the ground called fissure vents.",
+      "Mud volcanoes are a type of volcano that can erupt with cool mud instead of hot lava.",
+      "Volcanoes are not just on Earth; Venus and Mars have many of them too.",
+      "Most volcanoes on Earth are hidden deep underwater, not on land."
+    ],
+    "rejected": [
+      {
+        "text": "Volcanoes can be extinct, which means they have no magma left and will never erupt again.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The Hawaiian Islands were made by a hotspot where magma pushes up through a moving plate.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Volcanoes get their name from Vulcan, the Roman god of fire.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Volcanoes can have craters filled with water that turn into lakes.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "the moon",
+    "stats": {
+      "candidates": 10,
+      "kept": 8,
+      "rejected": 2,
+      "cost_usd": 0.0036621,
+      "cost_per_1000_kept_usd": 0.4578,
+      "seconds": 8.82,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4279,
+        "tokens_out": 1740,
+        "cost_usd": 0.0036621,
+        "model_seconds": 8.81,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2660,
+            "tokens_out": 665,
+            "cost_usd": 0.0016625
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 1442,
+            "tokens_out": 1075,
+            "cost_usd": 0.001973
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 177,
+            "tokens_out": 0,
+            "cost_usd": 2.66e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "The Moon looks about the same size as the Sun in our sky, which lets it cover the Sun during an eclipse.",
+      "The Moon looks very bright in the night sky, but its surface is actually as dark as asphalt.",
+      "The Moon always shows the same side to Earth because it spins at the same speed it orbits us.",
+      "The Moon likely formed after a giant space rock the size of Mars crashed into Earth long ago.",
+      "The Moon has very weak gravity, so you would weigh only one-sixth as much as you do on Earth.",
+      "The Moon has dark plains called seas that were formed by ancient lava flows.",
+      "The Moon is the only place beyond Earth that humans have ever visited.",
+      "The Moon is about one-quarter the size of Earth, which is roughly as wide as the United States."
+    ],
+    "rejected": [
+      {
+        "text": "The Moon is covered in a layer of fine dust made from rocks that were smashed by space impacts.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The Moon takes about 29 and a half days to travel all the way around Earth.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "Mercury",
+    "stats": {
+      "candidates": 10,
+      "kept": 5,
+      "rejected": 5,
+      "cost_usd": 0.0033222,
+      "cost_per_1000_kept_usd": 0.6644,
+      "seconds": 6.97,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4036,
+        "tokens_out": 1550,
+        "cost_usd": 0.0033222,
+        "model_seconds": 6.96,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2683,
+            "tokens_out": 710,
+            "cost_usd": 0.0017358
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 1235,
+            "tokens_out": 840,
+            "cost_usd": 0.0015688
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 118,
+            "tokens_out": 0,
+            "cost_usd": 1.77e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "One day on Mercury lasts for 176 Earth days, which is twice as long as its year.",
+      "Even though Mercury is close to the hot Sun, it might have water ice hiding in its dark, shadowed craters.",
+      "Even though Mercury is the closest planet to the Sun, it is not the hottest one because it has no air to trap heat.",
+      "Mercury has a huge iron core that takes up more than half of the planet's space.",
+      "Mercury has huge temperature swings, going from freezing cold at night to super hot during the day."
+    ],
+    "rejected": [
+      {
+        "text": "The Romans named Mercury after their messenger god because it moves across the sky faster than any other planet.",
+        "failed": "age",
+        "why": "reading grade 10.5, above 9.0"
+      },
+      {
+        "text": "Mercury is the smallest planet in our solar system.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Mercury looks a lot like our Moon because its surface is covered in craters.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Mercury always stays close to the Sun, so people on Earth can only see it in the morning or the evening.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Mercury is very heavy for its size, making it the second densest planet in our solar system.",
+        "failed": "age",
+        "why": "reading grade 9.8, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "godzilla",
+    "stats": {
+      "candidates": 10,
+      "kept": 4,
+      "rejected": 6,
+      "cost_usd": 0.0026735,
+      "cost_per_1000_kept_usd": 0.6684,
+      "seconds": 7.4,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3520,
+        "tokens_out": 1202,
+        "cost_usd": 0.0026735,
+        "model_seconds": 7.4,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2494,
+            "tokens_out": 644,
+            "cost_usd": 0.0015895
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 931,
+            "tokens_out": 558,
+            "cost_usd": 0.0010697
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 95,
+            "tokens_out": 0,
+            "cost_usd": 1.43e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Godzilla has a special move called an \"atomic heat beam\" that shoots a radioactive blast from its jaws.",
+      "Godzilla does not eat people, but instead gets energy from radiation and eats big fish.",
+      "The actor who played Godzilla in the first movies was a judo expert who used his skills to choreograph the fights.",
+      "Godzilla can be as tall as a skyscraper, growing over 100 meters high in some movies."
+    ],
+    "rejected": [
+      {
+        "text": "In the films, Godzilla's name might be a mix of the Japanese words for \"gorilla\" and \"whale.\"",
+        "failed": "clear",
+        "why": "does not end like a sentence"
+      },
+      {
+        "text": "Godzilla is often called the \"King of the Monsters\" in the movies.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "In comic books, Godzilla has fought against famous heroes like the Avengers and the Justice League.",
+        "failed": "age",
+        "why": "reading grade 9.8, above 9.0"
+      },
+      {
+        "text": "Godzilla's look was created by mixing parts of a T-Rex, an Iguanodon, a Stegosaurus, and an alligator.",
+        "failed": "age",
+        "why": "reading grade 11.1, above 9.0"
+      },
+      {
+        "text": "In the original Japanese films, Godzilla is treated as gender-neutral, like a force of nature.",
+        "failed": "age",
+        "why": "reading grade 9.8, above 9.0"
+      },
+      {
+        "text": "Godzilla has had children in the movies, including characters named Godzilla Junior and Minilla.",
+        "failed": "age",
+        "why": "reading grade 12.6, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "cows",
+    "stats": {
+      "candidates": 6,
+      "kept": 4,
+      "rejected": 2,
+      "cost_usd": 0.0022054,
+      "cost_per_1000_kept_usd": 0.5513,
+      "seconds": 5.59,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 2137,
+        "tokens_out": 1120,
+        "cost_usd": 0.0022054,
+        "model_seconds": 5.58,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 1063,
+            "tokens_out": 424,
+            "cost_usd": 0.0009017
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 985,
+            "tokens_out": 696,
+            "cost_usd": 0.0012902
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 89,
+            "tokens_out": 0,
+            "cost_usd": 1.33e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Bulls and Cows can always be solved in seven turns or less.",
+      "Early computer versions of Bulls and Cows were so popular that they clogged up big computers in the 1970s.",
+      "Bulls and Cows is an older game that came before popular word games like Wordle and Lingo.",
+      "The game Bulls and Cows was played on giant, old-fashioned computers long before modern video games existed."
+    ],
+    "rejected": [
+      {
+        "text": "Bulls and Cows uses 'bulls' for numbers in the right spot and 'cows' for numbers in the wrong spot.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Players of Bulls and Cows can play in teams to talk about their best guesses before making a move.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "Ganesha",
+    "stats": {
+      "candidates": 10,
+      "kept": 4,
+      "rejected": 6,
+      "cost_usd": 0.0031998,
+      "cost_per_1000_kept_usd": 0.8,
+      "seconds": 6.37,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4032,
+        "tokens_out": 1467,
+        "cost_usd": 0.0031998,
+        "model_seconds": 6.37,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2834,
+            "tokens_out": 663,
+            "cost_usd": 0.001703
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 1111,
+            "tokens_out": 804,
+            "cost_usd": 0.0014838
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 87,
+            "tokens_out": 0,
+            "cost_usd": 1.3e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "While Ganesha usually has four arms, some of his forms can have as many as sixteen arms.",
+      "Ganesha is often shown holding his own broken tusk in one of his hands.",
+      "People believe Ganesha is the special god who helps remove obstacles and brings good luck.",
+      "Ganesha is called the 'Pratham Pujya,' which means he is the first god worshipped before any other deity."
+    ],
+    "rejected": [
+      {
+        "text": "Ganesha is easy to spot because he has an elephant head and four arms.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Ganesha is known as a patron of letters and learning, so people ask for his help during writing sessions.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Ganesha has a big pot belly because some stories say he holds all the universes of the past, present, and future inside him.",
+        "failed": "age",
+        "why": "reading grade 10.3, above 9.0"
+      },
+      {
+        "text": "The name Ganesha comes from words meaning 'lord' and 'group,' which can mean he is the master of all created categories.",
+        "failed": "age",
+        "why": "reading grade 8.3; judge: The concept of 'categorical system' is a bit advanced for a 6-year-old."
+      },
+      {
+        "text": "In the Tamil language, Ganesha is called Pillaiyar, which some think means 'young elephant.'",
+        "failed": "clear",
+        "why": "does not end like a sentence"
+      },
+      {
+        "text": "Ganesha is sometimes shown dancing, which is a very popular way to picture him.",
+        "failed": "age",
+        "why": "reading grade 9.3, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "Sachin Tendulkar",
+    "stats": {
+      "candidates": 7,
+      "kept": 5,
+      "rejected": 2,
+      "cost_usd": 0.0026776,
+      "cost_per_1000_kept_usd": 0.5355,
+      "seconds": 6.86,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4007,
+        "tokens_out": 1125,
+        "cost_usd": 0.0026776,
+        "model_seconds": 6.86,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2878,
+            "tokens_out": 522,
+            "cost_usd": 0.0015025
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 1013,
+            "tokens_out": 603,
+            "cost_usd": 0.0011577
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 116,
+            "tokens_out": 0,
+            "cost_usd": 1.74e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Sachin Tendulkar and a friend once batted together to score 664 runs in a single school game.",
+      "Sachin Tendulkar started playing for India when he was only sixteen years old.",
+      "Sachin Tendulkar played much better when his coach hid behind a tree to watch him without being seen.",
+      "Sachin Tendulkar practiced so hard that his coach put a coin on the stumps to reward him for not getting out.",
+      "As a child, Sachin Tendulkar grew his hair long to look like his tennis hero, John McEnroe."
+    ],
+    "rejected": [
+      {
+        "text": "Sachin Tendulkar is the only cricket player in history to score 100 international centuries.",
+        "failed": "age",
+        "why": "reading grade 13.1, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar became the youngest person to receive India's highest civilian award, the Bharat Ratna, at age 40.",
+        "failed": "age",
+        "why": "reading grade 12.6, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "Mysore Palace",
+    "stats": {
+      "candidates": 7,
+      "kept": 3,
+      "rejected": 4,
+      "cost_usd": 0.0021354,
+      "cost_per_1000_kept_usd": 0.7118,
+      "seconds": 5.26,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3457,
+        "tokens_out": 852,
+        "cost_usd": 0.0021354,
+        "model_seconds": 5.26,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2604,
+            "tokens_out": 493,
+            "cost_usd": 0.0013905
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 784,
+            "tokens_out": 359,
+            "cost_usd": 0.0007345
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 69,
+            "tokens_out": 0,
+            "cost_usd": 1.03e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "In the past, Mysore Palace was so busy that 10,000 people worked there at the same time.",
+      "Mysore Palace is not just a museum; the royal family still lives in part of the building today.",
+      "The famous teacher known as the 'Father of Modern Yoga' once taught classes inside Mysore Palace."
+    ],
+    "rejected": [
+      {
+        "text": "Mysore Palace hosts a big festival every year that ends with a parade of elephants.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Mysore Palace was rebuilt using stone and iron after a fire destroyed much of the old wooden building.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Thousands of workers helped build Mysore Palace, carving beautiful designs into the stone and wood.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Many people believe the land near Mysore Palace is special because a goddess once defeated a demon king there.",
+        "failed": "age",
+        "why": "reading grade 9.2, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "topic": "pygmy three-toed sloth",
+    "stats": {
+      "candidates": 10,
+      "kept": 5,
+      "rejected": 5,
+      "cost_usd": 0.0035206,
+      "cost_per_1000_kept_usd": 0.7041,
+      "seconds": 7.34,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4035,
+        "tokens_out": 1681,
+        "cost_usd": 0.0035206,
+        "model_seconds": 7.33,
+        "by_step": {
+          "generate:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 2600,
+            "tokens_out": 653,
+            "cost_usd": 0.0016295
+          },
+          "judge:gemini-3.1-flash-lite": {
+            "calls": 1,
+            "tokens_in": 1339,
+            "tokens_out": 1028,
+            "cost_usd": 0.0018767
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 96,
+            "tokens_out": 0,
+            "cost_usd": 1.44e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Three-toed sloths can hold so much waste that it weighs one-third of their whole body.",
+      "Three-toed sloths take about a whole month to digest just one single leaf.",
+      "Three-toed sloths climb all the way down from the trees just once a week to go to the bathroom.",
+      "Three-toed sloths are surprisingly good at swimming.",
+      "Three-toed sloths have nine neck bones, while almost all other mammals have only seven."
+    ],
+    "rejected": [
+      {
+        "text": "Three-toed sloths have organs attached to their ribs so they can breathe easily while hanging upside down.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Three-toed sloths eat the algae growing on their own fur to get extra food.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Three-toed sloths often look green because algae grows right on their fur.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Three-toed sloths move very slowly, traveling at less than one mile per hour.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Three-toed sloths are about the same size as a small dog or a big cat.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "octopus",
+    "stats": {
+      "candidates": 10,
+      "kept": 3,
+      "rejected": 7,
+      "cost_usd": 0.0027186,
+      "cost_per_1000_kept_usd": 0.9062,
+      "seconds": 27.87,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4168,
+        "tokens_out": 1909,
+        "cost_usd": 0.0027186,
+        "model_seconds": 3.57,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 2681,
+            "tokens_out": 483,
+            "cost_usd": 0.0012277
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 1419,
+            "tokens_out": 1426,
+            "cost_usd": 0.0014807
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 68,
+            "tokens_out": 0,
+            "cost_usd": 1.02e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Octopuses can squeeze through holes just a little bigger than a pencil because they have no bones.",
+      "The giant Pacific octopus can weigh as much as a small adult and have arms as long as a car.",
+      "All octopuses are venomous, but only the blue\u2011ringed octopus can be deadly to people."
+    ],
+    "rejected": [
+      {
+        "text": "Octopus arms have suction cups that can feel light and help them grab things.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Octopuses have three hearts that pump blue blood through their bodies.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Octopus blood turns blue because it uses copper instead of iron to carry oxygen.",
+        "failed": "age",
+        "why": "reading grade 9.3, above 9.0"
+      },
+      {
+        "text": "Octopuses can change color and texture to blend in with rocks or sand.",
+        "failed": "true",
+        "why": "Sources mention colour change but do not support texture change claim"
+      },
+      {
+        "text": "Octopus babies hatch from eggs that the mother guards until they are ready to swim away.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Octopuses can shoot a jet of water from a siphon to move quickly backward.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Octopus eyes are as sharp as a fish\u2019s and they can see well in the dark ocean.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "volcanoes",
+    "stats": {
+      "candidates": 10,
+      "kept": 2,
+      "rejected": 8,
+      "cost_usd": 0.002342,
+      "cost_per_1000_kept_usd": 1.171,
+      "seconds": 38.3,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3522,
+        "tokens_out": 1674,
+        "cost_usd": 0.002342,
+        "model_seconds": 3.35,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 2489,
+            "tokens_out": 812,
+            "cost_usd": 0.0013979
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 984,
+            "tokens_out": 862,
+            "cost_usd": 0.0009367
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 49,
+            "tokens_out": 0,
+            "cost_usd": 7.3e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Hotspot volcanoes form far from plate edges, creating island chains as plates move over a mantle plume, e.g., Hawaii.",
+      "A volcano is a vent in a planet\u2019s crust that lets hot lava, ash, and gases escape."
+    ],
+    "rejected": [
+      {
+        "text": "Most Earth volcanoes are underwater because many plate boundaries are under the sea.",
+        "failed": "age",
+        "why": "reading grade 10.4, above 9.0"
+      },
+      {
+        "text": "Divergent plate boundaries make gentle, non\u2011explosive volcanoes, while convergent boundaries make violent eruptions.",
+        "failed": "age",
+        "why": "reading grade 14.3, above 9.0"
+      },
+      {
+        "text": "Volcanoes are called active, dormant, or extinct; dormant ones haven\u2019t erupted in thousands of years but could again.",
+        "failed": "age",
+        "why": "reading grade 9.8, above 9.0"
+      },
+      {
+        "text": "Large eruptions can cool the planet by throwing ash and sulfuric acid into the sky, blocking sunlight.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Venus has many more volcanoes than Earth.",
+        "failed": "true",
+        "why": "Source says volcanoes are numerous on Venus but does not state they are many more than on Earth"
+      },
+      {
+        "text": "Mars also has huge volcanoes, bigger than any on Earth.",
+        "failed": "true",
+        "why": "Source only notes Mars has significant volcanoes; it does not claim they are bigger than any on Earth"
+      },
+      {
+        "text": "Cryovolcanoes erupt icy material instead of lava on some moons.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Mud volcanoes release warm mud instead of hot lava.",
+        "failed": "true",
+        "why": "Sources describe mud volcanoes as low\u2011temperature and not associated with magmatic activity; they do not say they release warm mud"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "the moon",
+    "stats": {
+      "candidates": 10,
+      "kept": 5,
+      "rejected": 5,
+      "cost_usd": 0.0025211,
+      "cost_per_1000_kept_usd": 0.5042,
+      "seconds": 39.52,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4041,
+        "tokens_out": 1703,
+        "cost_usd": 0.0025211,
+        "model_seconds": 3.37,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 2585,
+            "tokens_out": 488,
+            "cost_usd": 0.0011995
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 1336,
+            "tokens_out": 1215,
+            "cost_usd": 0.0013035
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 120,
+            "tokens_out": 0,
+            "cost_usd": 1.8e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "The Moon formed about 4.35\u202fbillion years ago after a giant impact knocked material from Earth into space.",
+      "The Moon always shows the same face to Earth because it is tidally locked.",
+      "The Moon\u2019s gravity is only about one\u2011sixth of Earth\u2019s, so you could jump six times higher there.",
+      "The Moon\u2019s diameter is about one\u2011quarter of Earth\u2019s, roughly the width of the United States.",
+      "The Moon was volcanically active until 1.2\u202fbillion years ago, filling many craters with dark lava plains called maria."
+    ],
+    "rejected": [
+      {
+        "text": "The Moon is the only natural satellite that orbits Earth.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The Moon\u2019s surface is covered in fine dust called regolith, made from tiny bits of rock blasted by impacts.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "During a total solar eclipse the Moon completely covers the Sun because they appear the same size in our sky.",
+        "failed": "age",
+        "why": "reading grade 9.9, above 9.0"
+      },
+      {
+        "text": "About 59% of the Moon\u2019s surface can be seen from Earth thanks to a wobble called libration.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The Moon is the brightest object in the night sky because it\u2019s large and reflects sunlight like dark asphalt.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "Mercury",
+    "stats": {
+      "candidates": 10,
+      "kept": 2,
+      "rejected": 8,
+      "cost_usd": 0.0022916,
+      "cost_per_1000_kept_usd": 1.1458,
+      "seconds": 21.46,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3826,
+        "tokens_out": 1460,
+        "cost_usd": 0.0022916,
+        "model_seconds": 3.11,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 2583,
+            "tokens_out": 497,
+            "cost_usd": 0.0012053
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 1201,
+            "tokens_out": 963,
+            "cost_usd": 0.0010801
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 42,
+            "tokens_out": 0,
+            "cost_usd": 6.3e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "A day on Mercury\u2014from sunrise to sunrise\u2014lasts about 176 Earth days, twice its year.",
+      "Mercury is the closest planet to the Sun and the smallest planet in our Solar System."
+    ],
+    "rejected": [
+      {
+        "text": "Mercury\u2019s surface looks like the Moon, covered in craters and bright streaks from impacts.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The huge Caloris crater is so big it\u2019s about one\u2011third the width of the whole planet.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Mercury can be seen as a bright \u201cmorning star\u201d or \u201cevening star\u201d because it stays near the Sun in the sky.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "One side of Mercury stays in sunlight for 88 Earth days, then stays dark for another 88 days.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Mercury\u2019s temperature swings from \u2013170\u202f\u00b0C at night to 420\u202f\u00b0C in daylight.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Even though it\u2019s closest to the Sun, Mercury is cooler than Venus because it has almost no atmosphere to trap heat.",
+        "failed": "age",
+        "why": "reading grade 10.2, above 9.0"
+      },
+      {
+        "text": "Mercury has a very weak magnetic field that just barely pushes away the solar wind.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Scientists think Mercury\u2019s core is huge\u2014about 57% of the planet\u2019s volume\u2014making it very iron\u2011rich.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "godzilla",
+    "stats": {
+      "candidates": 10,
+      "kept": 1,
+      "rejected": 9,
+      "cost_usd": 0.0023163,
+      "cost_per_1000_kept_usd": 2.3163,
+      "seconds": 12.32,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3757,
+        "tokens_out": 1519,
+        "cost_usd": 0.0023163,
+        "model_seconds": 3.1,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 2524,
+            "tokens_out": 728,
+            "cost_usd": 0.0013498
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 1222,
+            "tokens_out": 791,
+            "cost_usd": 0.0009649
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 11,
+            "tokens_out": 0,
+            "cost_usd": 1.6e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Godzilla is nicknamed the King of the Monsters."
+    ],
+    "rejected": [
+      {
+        "text": "Godzilla first appeared in the 1954 movie Godzilla, directed by Ishir\u014d Honda.",
+        "failed": "age",
+        "why": "reading grade 10.2, above 9.0"
+      },
+      {
+        "text": "Godzilla\u2019s height ranges from 50\u202fm to over 100\u202fm, taller than skyscrapers.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Godzilla is a prehistoric sea monster awakened by nuclear radiation.",
+        "failed": "age",
+        "why": "reading grade 13.1, above 9.0"
+      },
+      {
+        "text": "Godzilla was created as a metaphor for nuclear weapons after Hiroshima and Nagasaki.",
+        "failed": "age",
+        "why": "reading grade 13.1, above 9.0"
+      },
+      {
+        "text": "Godzilla sometimes teams up with humans to fight bigger monsters.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Godzilla\u2019s back plates were added just for visual effect, not biology.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Godzilla can fire an atomic heat beam, a blue or red laser\u2011like blast, from its mouth.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Godzilla has crossed over to battle King Kong and Marvel\u2019s Avengers in comics and movies.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Godzilla\u2019s name mixes the Japanese words for gorilla and whale.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "cows",
+    "stats": {
+      "candidates": 10,
+      "kept": 0,
+      "rejected": 10,
+      "cost_usd": 0.0018901,
+      "cost_per_1000_kept_usd": null,
+      "seconds": 11.2,
+      "usage": {
+        "calls": 2,
+        "tokens_in": 2098,
+        "tokens_out": 1687,
+        "cost_usd": 0.0018901,
+        "model_seconds": 2.86,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 1081,
+            "tokens_out": 857,
+            "cost_usd": 0.0009652
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 1017,
+            "tokens_out": 830,
+            "cost_usd": 0.0009249
+          }
+        }
+      }
+    },
+    "kept": [],
+    "rejected": [
+      {
+        "text": "Bulls and cows predates the board game Mastermind, so it was invented first.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Bulls and cows is usually played with four digits but can use any number of digits.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The secret number in Bulls and cows must have all different digits.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "When guessing, the digits you write must also all be different.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "A bull means a correct digit in the right spot, a cow means a correct digit in the wrong spot.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Frank King wrote the first known computer version of Bulls and cows before summer 1970.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The game got so popular on Cambridge\u2019s Titan computer that admins had to stop it from clogging the system.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Any secret number in Bulls and cows can be solved in at most seven turns.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The average shortest game of Bulls and cows takes about 5.2 turns to finish.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "A version called MOO of Bulls and cows was widely available on early mainframe computers.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "Ganesha",
+    "stats": {
+      "candidates": 10,
+      "kept": 0,
+      "rejected": 10,
+      "cost_usd": 0.0023341,
+      "cost_per_1000_kept_usd": null,
+      "seconds": 41.08,
+      "usage": {
+        "calls": 2,
+        "tokens_in": 3962,
+        "tokens_out": 1446,
+        "cost_usd": 0.0023341,
+        "model_seconds": 2.66,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 2885,
+            "tokens_out": 774,
+            "cost_usd": 0.0015016
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 1077,
+            "tokens_out": 672,
+            "cost_usd": 0.0008325
+          }
+        }
+      }
+    },
+    "kept": [],
+    "rejected": [
+      {
+        "text": "Ganesha is the remover of obstacles and bringer of good luck.",
+        "failed": "neutral",
+        "why": "states a belief as fact or is political"
+      },
+      {
+        "text": "Ganesha is honored first at the start of any ceremony.",
+        "failed": "neutral",
+        "why": "states a belief as fact or is political"
+      },
+      {
+        "text": "Ganesha has an elephant head and four arms.",
+        "failed": "neutral",
+        "why": "states a belief as fact or is political"
+      },
+      {
+        "text": "Ganesha is the son of Parvati and Shiva.",
+        "failed": "neutral",
+        "why": "states a belief as fact or is political"
+      },
+      {
+        "text": "Ganesha is worshipped by Hindus, Jains, Buddhists and many people outside India.",
+        "failed": "neutral",
+        "why": "states a belief as fact or is political"
+      },
+      {
+        "text": "Ganesha\u2019s name means \u201clord of the groups\u201d or \u201clord of the hosts.\u201d",
+        "failed": "clear",
+        "why": "does not end like a sentence"
+      },
+      {
+        "text": "Ganesha holds his broken tusk in one hand.",
+        "failed": "neutral",
+        "why": "states a belief as fact or is political"
+      },
+      {
+        "text": "Ganesha\u2019s big belly is called Lambodara, meaning \u201cpot belly.\u201d",
+        "failed": "clear",
+        "why": "does not end like a sentence"
+      },
+      {
+        "text": "Ganesha is the patron of arts, sciences, logic and learning.",
+        "failed": "neutral",
+        "why": "states a belief as fact or is political"
+      },
+      {
+        "text": "Ganesha appears in art as early as the 4th century and his images are found all over India.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "Sachin Tendulkar",
+    "stats": {
+      "candidates": 10,
+      "kept": 3,
+      "rejected": 7,
+      "cost_usd": 0.0025777,
+      "cost_per_1000_kept_usd": 0.8592,
+      "seconds": 41.14,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3760,
+        "tokens_out": 1899,
+        "cost_usd": 0.0025777,
+        "model_seconds": 4.12,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 2818,
+            "tokens_out": 1348,
+            "cost_usd": 0.001887
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 879,
+            "tokens_out": 551,
+            "cost_usd": 0.0006813
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 63,
+            "tokens_out": 0,
+            "cost_usd": 9.4e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Sachin Tendulkar was named Player of the Tournament at the 2003 World Cup.",
+      "Sachin Tendulkar was included in Time\u2019s 2010 list of the world\u2019s most influential people.",
+      "Sachin Tendulkar won the 2011 Cricket World Cup, his first World Cup win after six attempts."
+    ],
+    "rejected": [
+      {
+        "text": "Sachin Tendulkar is the all\u2011time highest run\u2011scorer in international cricket.",
+        "failed": "age",
+        "why": "reading grade 10.7, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar is the only batsman to score 100 international centuries.",
+        "failed": "age",
+        "why": "reading grade 13.1, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar was the first sportsperson to receive India\u2019s highest civilian award, the Bharat\u202fRatna.",
+        "failed": "age",
+        "why": "reading grade 12.0, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar captained the Indian national cricket team.",
+        "failed": "age",
+        "why": "reading grade 11.1, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar played 664 international matches and scored 34,357 runs.",
+        "failed": "age",
+        "why": "reading grade 9.7, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar started playing cricket at age eleven after his brother introduced him to coach Ramakant Achrekar.",
+        "failed": "age",
+        "why": "reading grade 12.6, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar once scored 326 not out in a school match, part of a 664\u2011run partnership.",
+        "failed": "true",
+        "why": "Source does not mention the 664\u2011run partnership, so the claim is unsupported"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "Mysore Palace",
+    "stats": {
+      "candidates": 10,
+      "kept": 0,
+      "rejected": 10,
+      "cost_usd": 0.0017179,
+      "cost_per_1000_kept_usd": null,
+      "seconds": 2.02,
+      "usage": {
+        "calls": 2,
+        "tokens_in": 3450,
+        "tokens_out": 816,
+        "cost_usd": 0.0017179,
+        "model_seconds": 2.01,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 2596,
+            "tokens_out": 515,
+            "cost_usd": 0.0012223
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 854,
+            "tokens_out": 301,
+            "cost_usd": 0.0004955
+          }
+        }
+      }
+    },
+    "kept": [],
+    "rejected": [
+      {
+        "text": "Mysore Palace, also called Amba\u202fVilas, is a historic royal palace in Mysore, Karnataka, India.",
+        "failed": "age",
+        "why": "reading grade 12.3, above 9.0"
+      },
+      {
+        "text": "Mysore Palace was rebuilt after a big fire in 1897 and finished in 1912.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "British architect Henry Irwin designed Mysore Palace\u2019s grand look.",
+        "failed": "age",
+        "why": "reading grade 9.6, above 9.0"
+      },
+      {
+        "text": "Mysore Palace mixes Indo\u2011Islamic, Rajput, Hoysala and Gothic styles in one building.",
+        "failed": "age",
+        "why": "reading grade 10.4, above 9.0"
+      },
+      {
+        "text": "The palace grounds host the Mysore Dasara festival each year, ending with an elephant parade.",
+        "failed": "age",
+        "why": "reading grade 9.9, above 9.0"
+      },
+      {
+        "text": "Mysore Palace\u2019s complex includes gardens, Hindu temples and old fort walls.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "More than four million people visit Mysore Palace every year, making it a top Indian attraction.",
+        "failed": "age",
+        "why": "reading grade 9.8, above 9.0"
+      },
+      {
+        "text": "The palace houses a museum and the living quarters of the current ceremonial head, Yaduveer\u202fWadiyar.",
+        "failed": "age",
+        "why": "reading grade 10.6, above 9.0"
+      },
+      {
+        "text": "The name Amba\u202fVilas comes from Sanskrit, meaning a luxurious residence.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Yoga master Tirumalai\u202fKrishnamacharya taught yoga inside Mysore Palace in the 1920s.",
+        "failed": "age",
+        "why": "reading grade 13.7, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "topic": "pygmy three-toed sloth",
+    "stats": {
+      "candidates": 10,
+      "kept": 1,
+      "rejected": 9,
+      "cost_usd": 0.0024546,
+      "cost_per_1000_kept_usd": 2.4546,
+      "seconds": 38.95,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3976,
+        "tokens_out": 1616,
+        "cost_usd": 0.0024546,
+        "model_seconds": 3.34,
+        "by_step": {
+          "generate:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 2593,
+            "tokens_out": 635,
+            "cost_usd": 0.0013065
+          },
+          "judge:gpt-oss-120b": {
+            "calls": 1,
+            "tokens_in": 1356,
+            "tokens_out": 981,
+            "cost_usd": 0.001144
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 27,
+            "tokens_out": 0,
+            "cost_usd": 4.1e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "There are five living species of three\u2011toed sloth, including the brown\u2011throated and the pygmy three\u2011toed sloth."
+    ],
+    "rejected": [
+      {
+        "text": "Three-toed sloths are tree\u2011living mammals that never leave the forest canopy except to go to the ground once a week.",
+        "failed": "true",
+        "why": "Source does not state they descend only once a week; claim unsupported."
+      },
+      {
+        "text": "Three-toed sloths are the only animals in the genus Bradypus, whose name means \u201cslow\u2011footed.\u201d",
+        "failed": "clear",
+        "why": "does not end like a sentence"
+      },
+      {
+        "text": "Three\u2011toed sloths move at about 0.24 km/h, slower than a walking snail.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "A three\u2011toed sloth is about the size of a small dog, 45\u202fcm long and weighing up to 4.5\u202fkg.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Each limb of a three\u2011toed sloth ends in three clawed toes, giving them the name three\u2011fingered sloth.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Three\u2011toed sloths are surprisingly good swimmers, even though they are very slow in trees.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Their fur often looks green because algae grow on it, and the sloth actually eats the algae for extra food.",
+        "failed": "clear",
+        "why": "starts with a pronoun instead of naming its subject"
+      },
+      {
+        "text": "A leaf can take a whole month to travel through a three\u2011toed sloth\u2019s four\u2011chambered stomach before it\u2019s digested.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Three\u2011toed sloths have nine neck bones, while most mammals have only seven.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "qwen3.8-27b writes, qwen3.8-27b checks",
+    "topic": "octopus",
+    "stats": {
+      "candidates": 20,
+      "kept": 6,
+      "rejected": 14,
+      "cost_usd": 0.0172316,
+      "cost_per_1000_kept_usd": 2.8719,
+      "seconds": 34.19,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 5016,
+        "tokens_out": 3319,
+        "cost_usd": 0.0172316,
+        "model_seconds": 8.79,
+        "by_step": {
+          "generate:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 2795,
+            "tokens_out": 1242,
+            "cost_usd": 0.007204
+          },
+          "judge:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 2133,
+            "tokens_out": 2077,
+            "cost_usd": 0.0100144
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 88,
+            "tokens_out": 0,
+            "cost_usd": 1.32e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Octopuses have three hearts, and one stops beating when they swim.",
+      "An octopus can squeeze its whole body through a gap only one inch wide.",
+      "Octopus blood is blue because it uses copper to carry oxygen.",
+      "Most octopuses die soon after they have babies.",
+      "Octopuses can shoot ink to confuse animals that want to eat them.",
+      "Octopuses use a siphon to jet water and move quickly."
+    ],
+    "rejected": [
+      {
+        "text": "Each octopus arm has its own brain and can feel light.",
+        "failed": "true",
+        "why": "Source supports light sensing but does not state arms have their own brains; comparison implies independent thinking not supported by source."
+      },
+      {
+        "text": "The giant Pacific octopus can weigh as much as a small car.",
+        "failed": "true",
+        "why": "71 kg is not 'as much as a small car' (typically 1000+ kg); comparison is inaccurate and misleading."
+      },
+      {
+        "text": "Octopuses swim backwards by trailing their arms behind them.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Octopuses can change their skin color to hide from predators.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Octopuses have a sharp beak in the middle of their eight arms.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Octopuses are very smart and can solve puzzles.",
+        "failed": "true",
+        "why": "Source states they are intelligent invertebrates but does not explicitly mention solving puzzles; comparison adds unsupported detail."
+      },
+      {
+        "text": "Octopuses eat crabs, clams, and fish.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The smallest octopus is only as big as a thumb.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Octopuses have suckers on their arms that stick to things.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Octopuses live in many places, from shallow reefs to deep dark seas.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Octopuses have eyes that look a lot like fish eyes.",
+        "failed": "fun",
+        "why": "fun 4/10"
+      },
+      {
+        "text": "Octopuses are molluscs, which means they are related to snails.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Octopuses can stiffen their arms to hold onto things tightly.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Octopuses have no bones, so their bodies are very soft.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      }
+    ]
+  },
+  {
+    "setup": "qwen3.8-27b writes, qwen3.8-27b checks",
+    "topic": "volcanoes",
+    "stats": {
+      "candidates": 20,
+      "kept": 5,
+      "rejected": 15,
+      "cost_usd": 0.0153239,
+      "cost_per_1000_kept_usd": 3.0648,
+      "seconds": 41.27,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4630,
+        "tokens_out": 2917,
+        "cost_usd": 0.0153239,
+        "model_seconds": 7.11,
+        "by_step": {
+          "generate:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 2588,
+            "tokens_out": 1286,
+            "cost_usd": 0.0072144
+          },
+          "judge:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 1968,
+            "tokens_out": 1631,
+            "cost_usd": 0.0080984
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 74,
+            "tokens_out": 0,
+            "cost_usd": 1.11e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Volcanoes can be made of ice on moons of Jupiter and Saturn.",
+      "Dormant volcanoes have slept for 12,000 years but can wake up.",
+      "Mud volcanoes spew mud, not hot lava, and are much cooler.",
+      "Black smokers are deep-sea vents that show volcanic activity.",
+      "Most Earth volcanoes are underwater, hiding in the deep ocean."
+    ],
+    "rejected": [
+      {
+        "text": "Volcanoes on other planets like Venus and Mars are real too.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Hot spots under the ground can make chains of islands like Hawaii.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Big eruptions can block the sun and make the whole Earth cooler.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Some volcanoes are flat cracks in the ground, not pointy mountains.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Volcanoes form where Earth's giant plates push together or pull apart.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The word volcano comes from Vulcan, the Roman god of fire.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Magma is thick and sticky, so it can get stuck underground.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Some volcanoes erupt only once in their whole life.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Volcanoes can hide under the ground and be hard to see.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Water from sinking plates helps melt rock to make new magma.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Iceland is a volcanic island made by plates pulling apart.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Volcanoes need a chamber, a pipe, and a vent to work.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "The Pacific Ring of Fire has many violent volcanoes.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Some volcanoes have lakes inside their craters.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Volcanoes can form where the Earth's crust is stretching thin.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      }
+    ]
+  },
+  {
+    "setup": "qwen3.8-27b writes, qwen3.8-27b checks",
+    "topic": "the moon",
+    "stats": {
+      "candidates": 4,
+      "kept": 0,
+      "rejected": 4,
+      "cost_usd": 0.0093608,
+      "cost_per_1000_kept_usd": null,
+      "seconds": 19.85,
+      "usage": {
+        "calls": 2,
+        "tokens_in": 3546,
+        "tokens_out": 1631,
+        "cost_usd": 0.0093608,
+        "model_seconds": 3.92,
+        "by_step": {
+          "generate:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 2715,
+            "tokens_out": 1187,
+            "cost_usd": 0.00692
+          },
+          "judge:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 831,
+            "tokens_out": 444,
+            "cost_usd": 0.0024408
+          }
+        }
+      }
+    },
+    "kept": [],
+    "rejected": [
+      {
+        "text": "The Moon's gravity is half as strong as Mars's gravity.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The Moon's craters are made by rocks hitting its surface.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The Moon is called Luna in science and poetry.",
+        "failed": "fun",
+        "why": "fun 4/10"
+      },
+      {
+        "text": "The Moon's name comes from a word meaning to measure time.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "qwen3.8-27b writes, qwen3.8-27b checks",
+    "topic": "godzilla",
+    "stats": {
+      "candidates": 20,
+      "kept": 5,
+      "rejected": 15,
+      "cost_usd": 0.0167509,
+      "cost_per_1000_kept_usd": 3.3502,
+      "seconds": 69.36,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4601,
+        "tokens_out": 3281,
+        "cost_usd": 0.0167509,
+        "model_seconds": 8.13,
+        "by_step": {
+          "generate:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 2527,
+            "tokens_out": 1247,
+            "cost_usd": 0.0070096
+          },
+          "judge:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 1991,
+            "tokens_out": 2034,
+            "cost_usd": 0.0097288
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 83,
+            "tokens_out": 0,
+            "cost_usd": 1.24e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Godzilla shoots a blue or red beam of nuclear energy from its mouth.",
+      "In the movies, Godzilla fights King Kong and even basketball star Charles Barkley.",
+      "The actor who played Godzilla was a black belt in judo.",
+      "Godzilla's name might come from a mix of the words for gorilla and whale.",
+      "Godzilla eats nuclear radiation and big fish instead of people."
+    ],
+    "rejected": [
+      {
+        "text": "Godzilla's skin was designed to look like the scars of Hiroshima bomb survivors.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Godzilla is so tall that it can be as high as a skyscraper building.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Godzilla was first made to represent the danger of nuclear weapons.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Godzilla has a son named Godzilla Junior and a daughter named Minilla.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Godzilla's design mixes parts of a T-Rex, Iguanodon, Stegosaurus, and alligator.",
+        "failed": "age",
+        "why": "reading grade 12.7, above 9.0"
+      },
+      {
+        "text": "In the original Japanese films, Godzilla is called 'it', not 'he'.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Godzilla is sometimes shown as green in comics, but gray in movies.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Godzilla can lay eggs without a male partner in one movie.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Godzilla is called the King of the Monsters in the movies.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Godzilla first appeared in a movie made in 1954.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Godzilla has fought against robots and other giant monsters like King Ghidorah.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Godzilla's back has three rows of sharp, bony plates.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Godzilla is an amphibian, meaning it can live in water and on land.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Godzilla's name was changed to Gigantis in one American movie.",
+        "failed": "age",
+        "why": "reading grade 9.6, above 9.0"
+      },
+      {
+        "text": "Godzilla is not always bad; it sometimes helps humans fight other threats.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "qwen3.8-27b writes, qwen3.8-27b checks",
+    "topic": "cows",
+    "stats": {
+      "candidates": 7,
+      "kept": 0,
+      "rejected": 7,
+      "cost_usd": 0.0074096,
+      "cost_per_1000_kept_usd": null,
+      "seconds": 25.72,
+      "usage": {
+        "calls": 2,
+        "tokens_in": 1717,
+        "tokens_out": 1509,
+        "cost_usd": 0.0074096,
+        "model_seconds": 3.54,
+        "by_step": {
+          "generate:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 1075,
+            "tokens_out": 1290,
+            "cost_usd": 0.00602
+          },
+          "judge:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 642,
+            "tokens_out": 219,
+            "cost_usd": 0.0013896
+          }
+        }
+      }
+    },
+    "kept": [],
+    "rejected": [
+      {
+        "text": "BASIC MOO was published in a program library for PDP computers in 1971.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "The game is played in turns where players try to guess each other's secret code.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "The first player to reveal the other's secret number wins the game.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "Bulls and Cows is also known as cows and bulls or pigs and bulls.",
+        "failed": "fun",
+        "why": "fun 4/10"
+      },
+      {
+        "text": "The game can be played with any number of digits, not just four.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      },
+      {
+        "text": "The digits in your guess must also all be different in Bulls and Cows.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The game is a mind or paper and pencil game for two or more players.",
+        "failed": "clear",
+        "why": "does not name its subject"
+      }
+    ]
+  },
+  {
+    "setup": "qwen3.8-27b writes, qwen3.8-27b checks",
+    "topic": "Sachin Tendulkar",
+    "stats": {
+      "candidates": 20,
+      "kept": 6,
+      "rejected": 14,
+      "cost_usd": 0.0152794,
+      "cost_per_1000_kept_usd": 2.5466,
+      "seconds": 60.51,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4828,
+        "tokens_out": 2871,
+        "cost_usd": 0.0152794,
+        "model_seconds": 8.02,
+        "by_step": {
+          "generate:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 3046,
+            "tokens_out": 1304,
+            "cost_usd": 0.0076528
+          },
+          "judge:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 1679,
+            "tokens_out": 1567,
+            "cost_usd": 0.0076112
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 103,
+            "tokens_out": 0,
+            "cost_usd": 1.54e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Sachin Tendulkar practiced cricket until he won 13 coins from his coach.",
+      "Sachin Tendulkar was a ball boy during the 1987 Cricket World Cup.",
+      "Sachin Tendulkar won the 2011 Cricket World Cup after six tries.",
+      "Sachin Tendulkar was the first sports star to win India's highest civilian award.",
+      "Sachin Tendulkar idolized tennis player John McEnroe as a child.",
+      "Sachin Tendulkar was the youngest Indian to score a century on debut."
+    ],
+    "rejected": [
+      {
+        "text": "Sachin Tendulkar is the only cricketer to score 100 centuries in international matches.",
+        "failed": "age",
+        "why": "reading grade 12.7, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar played his first big match for India when he was only 16.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "Sachin Tendulkar scored 34,357 runs in 664 international cricket matches.",
+        "failed": "age",
+        "why": "reading grade 11.1, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar was named Player of the Tournament at the 2003 World Cup.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Sachin Tendulkar was a member of India's upper house of parliament.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar was ranked the second-greatest Test batsman of all time in 2002.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Sachin Tendulkar was inducted into the ICC Cricket Hall of Fame in 2019.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Sachin Tendulkar was named in Time magazine's list of most influential people.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Sachin Tendulkar won the Sir Garfield Sobers Trophy for cricketer of the year.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Sachin Tendulkar was considered a bully as a young boy in school.",
+        "failed": "safe",
+        "why": "Mentions bullying and picking fights, which is negative behavior and potentially unsafe to normalize or find 'fun'."
+      },
+      {
+        "text": "Sachin Tendulkar's brother introduced him to cricket to stop him bullying.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar scored 326 runs in a school match when he was young.",
+        "failed": "true",
+        "why": "The comparison claims it was a record for a school game, but the source only states the score and tournament total, not that it was a record."
+      },
+      {
+        "text": "Sachin Tendulkar was the only player to score a century on debut in three tournaments.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar was advised to focus on batting instead of bowling.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "qwen3.8-27b writes, qwen3.8-27b checks",
+    "topic": "Mysore Palace",
+    "stats": {
+      "candidates": 20,
+      "kept": 3,
+      "rejected": 17,
+      "cost_usd": 0.0172179,
+      "cost_per_1000_kept_usd": 5.7393,
+      "seconds": 44.4,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 5012,
+        "tokens_out": 3311,
+        "cost_usd": 0.0172179,
+        "model_seconds": 7.76,
+        "by_step": {
+          "generate:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 2690,
+            "tokens_out": 1366,
+            "cost_usd": 0.007616
+          },
+          "judge:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 2267,
+            "tokens_out": 1945,
+            "cost_usd": 0.0095936
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 55,
+            "tokens_out": 0,
+            "cost_usd": 8.3e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "A famous yoga teacher taught exercises inside Mysore Palace in the 1920s.",
+      "The palace was rebuilt after a lightning strike destroyed the first one in 1638.",
+      "More than four million people visit Mysore Palace every year to see it."
+    ],
+    "rejected": [
+      {
+        "text": "Mysore Palace mixes four different building styles, like a mix of Indian and European designs.",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "A big fire in 1897 destroyed part of the old Mysore Palace, so they built a new one.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The name Amba Vilas means a place of pleasure for the goddess Durga.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The land where Mysore Palace stands was a small fort in the late 1300s.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The palace was built with stone, brick, and iron to keep it safe from fires.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The palace grounds have gardens, temples, and old fort walls around them.",
+        "failed": "true",
+        "why": "judge's quote is not in the source"
+      },
+      {
+        "text": "The Dasara festival is held on the palace grounds every year with an elephant parade.",
+        "failed": "age",
+        "why": "reading grade 9.9, above 9.0"
+      },
+      {
+        "text": "The current palace took 15 years to build, from 1897 to 1912.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "British architects designed the new Mysore Palace after the fire.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The old palace was made mostly of wood before the fire destroyed it.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The palace complex used to have many houses right next to it, but they were moved.",
+        "failed": "fun",
+        "why": "fun 4/10"
+      },
+      {
+        "text": "The palace has a museum where people can see old royal items.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The palace was the home of the kings of Mysore for many years.",
+        "failed": "fun",
+        "why": "fun 4/10"
+      },
+      {
+        "text": "The palace is one of the largest palaces in all of India.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The palace was built to look like a mix of Indian and European styles.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "The palace was built after the old one burned down in 1897.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "The palace has a statue of a king at the north entrance.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      }
+    ]
+  },
+  {
+    "setup": "qwen3.8-27b writes, qwen3.8-27b checks",
+    "topic": "pygmy three-toed sloth",
+    "stats": {
+      "candidates": 20,
+      "kept": 7,
+      "rejected": 13,
+      "cost_usd": 0.0174848,
+      "cost_per_1000_kept_usd": 2.4978,
+      "seconds": 40.73,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4936,
+        "tokens_out": 3403,
+        "cost_usd": 0.0174848,
+        "model_seconds": 9.37,
+        "by_step": {
+          "generate:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 2667,
+            "tokens_out": 1397,
+            "cost_usd": 0.0077216
+          },
+          "judge:qwen3.8-27b": {
+            "calls": 1,
+            "tokens_in": 2152,
+            "tokens_out": 2006,
+            "cost_usd": 0.0097456
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 117,
+            "tokens_out": 0,
+            "cost_usd": 1.75e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Algae grows on a sloth's fur, making it look green like a leaf.",
+      "Three-toed sloths have nine neck bones, while most other mammals have only seven.",
+      "Sloths hang upside down so their stomachs do not crush their lungs.",
+      "A single leaf takes about one month to pass through a sloth's stomach.",
+      "Sloths eat the algae growing on their fur to get extra food.",
+      "Sloths are strong swimmers even though they are very slow in trees.",
+      "Sloths use bacteria in their gut to turn leaves into energy for their body."
+    ],
+    "rejected": [
+      {
+        "text": "Sloths hold their poop and pee for a whole week before going to the ground.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Sloths have muscles for pulling that are much stronger than muscles for pushing.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Walking on the ground is dangerous and hard for sloths because they are built for hanging.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Sloths have no front teeth, only peg-shaped teeth in the back of their mouth.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Sloths live high in trees but come down once a week to go to the bathroom.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Sloths eat less food when the weather is cold, which is the opposite of most animals.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Sloths can live for 25 to 30 years, which is a long time for a small animal.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Baby sloths cling to their mother's belly for about nine months.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Sloths have three claws on each foot, which helps them grip tree branches.",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Sloths are the only living animals in their specific family of slow-footed mammals.",
+        "failed": "age",
+        "why": "reading grade 9.3, above 9.0"
+      },
+      {
+        "text": "Sloths move between different trees up to four times a day.",
+        "failed": "fun",
+        "why": "fun 4/10"
+      },
+      {
+        "text": "Sloths are active during the day, unlike two-toed sloths which are active at night.",
+        "failed": "fun",
+        "why": "fun 4/10"
+      },
+      {
+        "text": "Sloths have a short tail that is only about two to three inches long.",
+        "failed": "fun",
+        "why": "fun 3/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.6-flash writes, gemini-3.6-flash checks",
+    "topic": "octopus",
+    "stats": {
+      "candidates": 7,
+      "kept": 6,
+      "rejected": 1,
+      "cost_usd": 0.0061654,
+      "cost_per_1000_kept_usd": 1.0276,
+      "seconds": 58.08,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3591,
+        "tokens_out": 940,
+        "cost_usd": 0.0061654,
+        "model_seconds": 45.99,
+        "by_step": {
+          "generate:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 2673,
+            "tokens_out": 321,
+            "cost_usd": 0.0032085
+          },
+          "judge:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 830,
+            "tokens_out": 619,
+            "cost_usd": 0.0029438
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 88,
+            "tokens_out": 0,
+            "cost_usd": 1.32e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Even large octopuses can squeeze their bodies through a gap just one inch wide.",
+      "The main heart of an octopus stops pumping blood whenever it swims.",
+      "An octopus has three hearts to pump its blood.",
+      "Each of the eight arms of an octopus can sense light on its own.",
+      "An octopus has blue blood instead of red blood.",
+      "The smallest species of octopus weighs less than a single gram."
+    ],
+    "rejected": [
+      {
+        "text": "Every single octopus is venomous, but only blue-ringed octopuses are deadly to humans.",
+        "failed": "age",
+        "why": "reading grade 10.9, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.6-flash writes, gemini-3.6-flash checks",
+    "topic": "volcanoes",
+    "stats": {
+      "candidates": 8,
+      "kept": 7,
+      "rejected": 1,
+      "cost_usd": 0.007074,
+      "cost_per_1000_kept_usd": 1.0106,
+      "seconds": 111.22,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3737,
+        "tokens_out": 1159,
+        "cost_usd": 0.007074,
+        "model_seconds": 51.59,
+        "by_step": {
+          "generate:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 2439,
+            "tokens_out": 310,
+            "cost_usd": 0.0029918
+          },
+          "judge:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 1173,
+            "tokens_out": 849,
+            "cost_usd": 0.0040635
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 125,
+            "tokens_out": 0,
+            "cost_usd": 1.87e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Big volcanic eruptions can cool down Earth by using clouds of ash to block the Sun.",
+      "Some icy moons around Jupiter, Saturn, and Neptune have ice volcanoes.",
+      "Some volcanoes spew out mud instead of hot melted rock.",
+      "Most volcanoes on Earth are hidden deep underwater at the bottom of the oceans.",
+      "Dormant volcanoes have not erupted for about 12,000 years, but they can wake up.",
+      "Volcanoes are found on other planets, too, including Venus and Mars.",
+      "Some volcanoes erupt only once in their whole lives before stopping forever."
+    ],
+    "rejected": [
+      {
+        "text": "The word volcano comes from Vulcan, who was the Roman god of fire.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.6-flash writes, gemini-3.6-flash checks",
+    "topic": "the moon",
+    "stats": {
+      "candidates": 10,
+      "kept": 8,
+      "rejected": 2,
+      "cost_usd": 0.0088858,
+      "cost_per_1000_kept_usd": 1.1107,
+      "seconds": 55.22,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 4050,
+        "tokens_out": 1589,
+        "cost_usd": 0.0088858,
+        "model_seconds": 52.29,
+        "by_step": {
+          "generate:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 2660,
+            "tokens_out": 508,
+            "cost_usd": 0.0039
+          },
+          "judge:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 1206,
+            "tokens_out": 1081,
+            "cost_usd": 0.0049582
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 184,
+            "tokens_out": 0,
+            "cost_usd": 2.76e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Scientists believe the Moon formed after a giant object the size of Mars crashed into early Earth.",
+      "The Moon is the only place in space beyond Earth where humans have actually visited.",
+      "Gravity on the Moon is so weak that your weight would be about one-sixth of what it is on Earth.",
+      "Even though the Moon looks very bright at night, its surface reflects light just like dark asphalt!",
+      "The Moon looks about the same size as the Sun in our sky, which lets it completely hide the Sun during an eclipse.",
+      "The Moon used to have active volcanoes until about 1.2 billion years ago.",
+      "The Moon is about one-quarter as wide as Earth, making it as wide as the United States.",
+      "Earth's gravitational pull keeps the Moon locked so that the same side of the Moon always faces us."
+    ],
+    "rejected": [
+      {
+        "text": "By 1972, six Apollo space missions had landed twelve people on the Moon.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "Dust on the Moon comes mainly from rocks crushed during space impacts.",
+        "failed": "fun",
+        "why": "fun 6/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.6-flash writes, gemini-3.6-flash checks",
+    "topic": "godzilla",
+    "stats": {
+      "candidates": 10,
+      "kept": 3,
+      "rejected": 7,
+      "cost_usd": 0.0058077,
+      "cost_per_1000_kept_usd": 1.9359,
+      "seconds": 79.7,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3417,
+        "tokens_out": 877,
+        "cost_usd": 0.0058077,
+        "model_seconds": 23.19,
+        "by_step": {
+          "generate:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 2494,
+            "tokens_out": 512,
+            "cost_usd": 0.0037905
+          },
+          "judge:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 850,
+            "tokens_out": 365,
+            "cost_usd": 0.0020062
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 73,
+            "tokens_out": 0,
+            "cost_usd": 1.09e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "The name Godzilla came from combining the Japanese words for gorilla and whale!",
+      "In the movies, the giant sea monster Godzilla shoots a laser-like blue or red radioactive beam right out of his mouth!",
+      "Godzilla does not usually eat people, but instead feeds on nuclear radiation, giant fish, and whales!"
+    ],
+    "rejected": [
+      {
+        "text": "In comics, the fictional monster Godzilla once fought famous superhero teams like the Avengers and the Fantastic Four!",
+        "failed": "age",
+        "why": "reading grade 12.4, above 9.0"
+      },
+      {
+        "text": "In comic books, the monster Godzilla even played basketball or fought against sports star Charles Barkley!",
+        "failed": "age",
+        "why": "reading grade 9.1, above 9.0"
+      },
+      {
+        "text": "The monster Godzilla's look was created by mixing parts of a Tyrannosaurus, an Iguanodon, a Stegosaurus, and an alligator!",
+        "failed": "age",
+        "why": "reading grade 14.2, above 9.0"
+      },
+      {
+        "text": "Actor Haruo Nakajima held a black belt in judo and used his martial arts skills to act out Godzilla's movie fights!",
+        "failed": "age",
+        "why": "reading grade 10.0, above 9.0"
+      },
+      {
+        "text": "Over time, the fictional monster Godzilla grew in movies from fifty meters tall to over one hundred meters tall!",
+        "failed": "age",
+        "why": "reading grade 10.5, above 9.0"
+      },
+      {
+        "text": "In Japanese movies, Godzilla and other monsters are actually called by gender-neutral words like \"it\" instead of \"he\"!",
+        "failed": "age",
+        "why": "reading grade 11.1, above 9.0"
+      },
+      {
+        "text": "Though often shown as charcoal gray in movies, Godzilla is sometimes drawn bright green in comic books and cartoons!",
+        "failed": "age",
+        "why": "reading grade 9.2, above 9.0"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.6-flash writes, gemini-3.6-flash checks",
+    "topic": "cows",
+    "stats": {
+      "candidates": 6,
+      "kept": 1,
+      "rejected": 5,
+      "cost_usd": 0.0046905,
+      "cost_per_1000_kept_usd": 4.6905,
+      "seconds": 36.59,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 1864,
+        "tokens_out": 882,
+        "cost_usd": 0.0046905,
+        "model_seconds": 36.58,
+        "by_step": {
+          "generate:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 1063,
+            "tokens_out": 298,
+            "cost_usd": 0.0019148
+          },
+          "judge:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 776,
+            "tokens_out": 584,
+            "cost_usd": 0.002772
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 25,
+            "tokens_out": 0,
+            "cost_usd": 3.8e-06
+          }
+        }
+      }
+    },
+    "kept": [
+      "Math proves that any secret number in the game Bulls and Cows can be guessed in seven turns or fewer!"
+    ],
+    "rejected": [
+      {
+        "text": "In the game Bulls and Cows, secret matching numbers in the right spots are called bulls, while wrong spots are cows!",
+        "failed": "fun",
+        "why": "fun 6/10"
+      },
+      {
+        "text": "An early computer version of Bulls and Cows was so popular that admins had to stop it from slowing down the system!",
+        "failed": "age",
+        "why": "reading grade 9.6, above 9.0"
+      },
+      {
+        "text": "The game Bulls and Cows was played long before popular games like Mastermind and Wordle were made!",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "In the secret-code game Bulls and Cows, you can use five-letter words instead of numbers!",
+        "failed": "fun",
+        "why": "fun 5/10"
+      },
+      {
+        "text": "Players can play the game Bulls and Cows in teams to talk about their strategy together!",
+        "failed": "fun",
+        "why": "fun 3/10"
+      }
+    ]
+  },
+  {
+    "setup": "gemini-3.6-flash writes, gemini-3.6-flash checks",
+    "topic": "Sachin Tendulkar",
+    "stats": {
+      "candidates": 10,
+      "kept": 4,
+      "rejected": 6,
+      "cost_usd": 0.006356,
+      "cost_per_1000_kept_usd": 1.589,
+      "seconds": 80.51,
+      "usage": {
+        "calls": 3,
+        "tokens_in": 3784,
+        "tokens_out": 953,
+        "cost_usd": 0.006356,
+        "model_seconds": 60.22,
+        "by_step": {
+          "generate:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 2878,
+            "tokens_out": 498,
+            "cost_usd": 0.004026
+          },
+          "judge:gemini-3.6-flash": {
+            "calls": 1,
+            "tokens_in": 813,
+            "tokens_out": 455,
+            "cost_usd": 0.002316
+          },
+          "embed:gemini-embedding": {
+            "calls": 1,
+            "tokens_in": 93,
+            "tokens_out": 0,
+            "cost_usd": 1.39e-05
+          }
+        }
+      }
+    },
+    "kept": [
+      "Sachin Tendulkar played his first Test match for India when he was only sixteen years old.",
+      "Sachin Tendulkar tried training as a fast bowler at age 14, but his trainer told him to focus on batting.",
+      "Sachin Tendulkar grew his hair long as a young boy to look like his tennis hero, John McEnroe.",
+      "Sachin Tendulkar worked as a ball boy during the 1987 Cricket World Cup semi-final match."
+    ],
+    "rejected": [
+      {
+        "text": "Sachin Tendulkar was named after his father's favourite music director, Sachin Dev Burman.",
+        "failed": "age",
+        "why": "reading grade 12.2, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar won 13 coins during childhood practice sessions and kept them as prized possessions.",
+        "failed": "age",
+        "why": "reading grade 9.3, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar is the only cricket player to score 100 international centuries.",
+        "failed": "age",
+        "why": "reading grade 12.3, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar played 664 international cricket matches and scored 34,357 runs.",
+        "failed": "age",
+        "why": "reading grade 10.2, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar was the youngest person and first sportsman to win India's highest award, the Bharat Ratna.",
+        "failed": "age",
+        "why": "reading grade 10.5, above 9.0"
+      },
+      {
+        "text": "Sachin Tendulkar scored a century on his debut in all three of India's main domestic cricket tournaments.",
+        "failed": "age",
+        "why": "reading grade 11.2, above 9.0"
+      }
+    ]
+  }
+]

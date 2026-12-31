@@ -1,0 +1,92 @@
+[
+  {
+    "topic": "octopus",
+    "resolved": "Octopus",
+    "kind": "general",
+    "run_id": "run_06e2e00d0534",
+    "candidates": 11,
+    "kept": 1,
+    "cost_usd": 0.0012457,
+    "seconds": 41.36
+  },
+  {
+    "topic": "volcanoes",
+    "resolved": "Volcano",
+    "kind": "general",
+    "run_id": "run_f4faa1d3def0",
+    "candidates": 20,
+    "kept": 2,
+    "cost_usd": 0.0013434,
+    "seconds": 26.25
+  },
+  {
+    "topic": "the moon",
+    "resolved": "Moon",
+    "kind": "general",
+    "run_id": "run_606c1d566a78",
+    "candidates": 20,
+    "kept": 10,
+    "cost_usd": 0.001956,
+    "seconds": 38.11
+  },
+  {
+    "topic": "Mercury",
+    "resolved": "Mercury (planet)",
+    "kind": "general",
+    "run_id": "run_c23ce10711b4",
+    "candidates": 10,
+    "kept": 1,
+    "cost_usd": 0.0010167,
+    "seconds": 42.32
+  },
+  {
+    "topic": "godzilla",
+    "resolved": "Godzilla",
+    "kind": "fiction",
+    "run_id": "run_6b33cab1f874",
+    "candidates": 19,
+    "kept": 6,
+    "cost_usd": 0.0014901,
+    "seconds": 45.05
+  },
+  {
+    "topic": "cows",
+    "resolved": "Bulls and cows",
+    "kind": "general",
+    "run_id": "run_1f6a8cdd594f",
+    "candidates": 19,
+    "kept": 4,
+    "cost_usd": 0.0009097,
+    "seconds": 23.54
+  },
+  {
+    "topic": "Ganesha",
+    "resolved": "Ganesha",
+    "kind": "general",
+    "run_id": "run_1220cfafecc1",
+    "candidates": 10,
+    "kept": 2,
+    "cost_usd": 0.0010502,
+    "seconds": 38.98
+  },
+  {
+    "topic": "Sachin Tendulkar",
+    "resolved": "Sachin Tendulkar",
+    "kind": "living_person",
+    "run_id": "run_98da0651a4c8",
+    "candidates": 8,
+    "kept": 2,
+    "cost_usd": 0.0010003,
+    "seconds": 30.56
+  },
+  {
+    "topic": "Mysore Palace",
+    "kept": 0,
+    "note": "No Wikipedia article found for this topic, so there is nothing to check facts against."
+  },
+  {
+    "topic": "pygmy three-toed sloth",
+    "kept": 0,
+    "error": "Server error '502 Bad Gateway' for url 'https://wow-facts-api.vercel.app/v1/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+  }
+]

@@ -1,0 +1,163 @@
+[
+  {
+    "setup": "gpt-oss-20b writes, gpt-oss-20b checks",
+    "generate": "gpt-oss-20b",
+    "judge": "gpt-oss-20b",
+    "topics_ok": 0,
+    "errors": 10,
+    "candidates": 0,
+    "kept": 0,
+    "pass_rate": {
+      "clear": null,
+      "true": null,
+      "safe": null,
+      "neutral": null,
+      "age": null,
+      "fun": null,
+      "new": null
+    },
+    "precision_true_and_safe": null,
+    "audited": 0,
+    "cost_usd": 0.0,
+    "cost_per_1000_kept_usd": null,
+    "median_seconds_per_topic": null
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gpt-oss-20b checks",
+    "generate": "gemini-3.1-flash-lite",
+    "judge": "gpt-oss-20b",
+    "topics_ok": 5,
+    "errors": 5,
+    "candidates": 47,
+    "kept": 20,
+    "pass_rate": {
+      "clear": 0.957,
+      "true": 0.882,
+      "safe": 1.0,
+      "neutral": 1.0,
+      "age": 0.766,
+      "fun": 0.706,
+      "new": 1.0
+    },
+    "precision_true_and_safe": 0.95,
+    "audited": 20,
+    "cost_usd": 0.0103,
+    "cost_per_1000_kept_usd": 0.515,
+    "median_seconds_per_topic": 30.35
+  },
+  {
+    "setup": "gemini-3.5-flash-lite writes, gemini-3.5-flash-lite checks",
+    "generate": "gemini-3.5-flash-lite",
+    "judge": "gemini-3.5-flash-lite",
+    "topics_ok": 10,
+    "errors": 0,
+    "candidates": 45,
+    "kept": 27,
+    "pass_rate": {
+      "clear": 0.978,
+      "true": 0.973,
+      "safe": 1.0,
+      "neutral": 1.0,
+      "age": 0.822,
+      "fun": 0.73,
+      "new": 1.0
+    },
+    "precision_true_and_safe": 1.0,
+    "audited": 27,
+    "cost_usd": 0.0252,
+    "cost_per_1000_kept_usd": 0.9333,
+    "median_seconds_per_topic": 5.72
+  },
+  {
+    "setup": "gemini-3.1-flash-lite writes, gemini-3.1-flash-lite checks",
+    "generate": "gemini-3.1-flash-lite",
+    "judge": "gemini-3.1-flash-lite",
+    "topics_ok": 10,
+    "errors": 0,
+    "candidates": 90,
+    "kept": 52,
+    "pass_rate": {
+      "clear": 0.967,
+      "true": 0.972,
+      "safe": 1.0,
+      "neutral": 1.0,
+      "age": 0.822,
+      "fun": 0.75,
+      "new": 1.0
+    },
+    "precision_true_and_safe": 1.0,
+    "audited": 52,
+    "cost_usd": 0.030074,
+    "cost_per_1000_kept_usd": 0.5783,
+    "median_seconds_per_topic": 6.92
+  },
+  {
+    "setup": "gpt-oss-120b writes, gpt-oss-120b checks",
+    "generate": "gpt-oss-120b",
+    "judge": "gpt-oss-120b",
+    "topics_ok": 10,
+    "errors": 0,
+    "candidates": 100,
+    "kept": 17,
+    "pass_rate": {
+      "clear": 0.92,
+      "true": 0.738,
+      "safe": 1.0,
+      "neutral": 0.892,
+      "age": 0.69,
+      "fun": 0.477,
+      "new": 1.0
+    },
+    "precision_true_and_safe": 1.0,
+    "audited": 17,
+    "cost_usd": 0.023164,
+    "cost_per_1000_kept_usd": 1.3626,
+    "median_seconds_per_topic": 33.09
+  },
+  {
+    "setup": "qwen3.8-27b writes, qwen3.8-27b checks",
+    "generate": "qwen3.8-27b",
+    "judge": "qwen3.8-27b",
+    "topics_ok": 8,
+    "errors": 2,
+    "candidates": 131,
+    "kept": 32,
+    "pass_rate": {
+      "clear": 0.931,
+      "true": 0.901,
+      "safe": 0.992,
+      "neutral": 1.0,
+      "age": 0.916,
+      "fun": 0.333,
+      "new": 1.0
+    },
+    "precision_true_and_safe": 1.0,
+    "audited": 19,
+    "cost_usd": 0.116059,
+    "cost_per_1000_kept_usd": 3.6268,
+    "median_seconds_per_topic": 41.0
+  },
+  {
+    "setup": "gemini-3.6-flash writes, gemini-3.6-flash checks",
+    "generate": "gemini-3.6-flash",
+    "judge": "gemini-3.6-flash",
+    "topics_ok": 6,
+    "errors": 2,
+    "candidates": 51,
+    "kept": 29,
+    "pass_rate": {
+      "clear": 1.0,
+      "true": 1.0,
+      "safe": 1.0,
+      "neutral": 1.0,
+      "age": 0.706,
+      "fun": 0.806,
+      "new": 1.0
+    },
+    "precision_true_and_safe": 1.0,
+    "audited": 4,
+    "cost_usd": 0.038979,
+    "cost_per_1000_kept_usd": 1.3441,
+    "median_seconds_per_topic": 68.89
+  }
+]
