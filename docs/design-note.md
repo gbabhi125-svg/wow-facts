@@ -151,6 +151,7 @@ The trade-offs behind the design, and what keeps the system steady (ballast) aga
 5. **Reruns of a full topic cost more** because most candidates repeat stored facts. Fixed partly by showing the
    writer what is stored; next, skip generation when a topic already has 10 facts.
 6. **Local 3B models cannot judge.** Fine as writers with a stronger checker, not alone.
+7. **Wrong meaning picked for a plain word.** "cows" resolved to the game Bulls and Cows instead of cattle, because the search result outranked the alias. Next: prefer alias matches and common meanings over search order.
 
 ## Where AI coding assistants were used
 
