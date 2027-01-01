@@ -7,6 +7,7 @@ A catalogue then serves those facts to readers in milliseconds, never repeating 
 Built for the ADIIVA AI/ML intern take-home task.
 
 - **Live app:** https://wow-facts.vercel.app
+- **Demo video:** https://drive.google.com/file/d/13hql2xOuUw_Y-i8y2vLtC4WlmvUf7qXM/view?usp=sharing
 - **API:** https://wow-facts-api.vercel.app (interactive docs at `/docs`)
 - **Design note:** [`docs/design-note.md`](docs/design-note.md)
 - **Sample output, 10 topics:** [`samples/sample_10_topics.jsonl`](samples/sample_10_topics.jsonl)
